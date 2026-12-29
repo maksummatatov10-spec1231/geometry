@@ -10,7 +10,7 @@
   "speed": 1,
   "bpm": 140,
   "start": {
-    "x": 0,
+    "x": 60,
     "y": 15
   },
   "colors": {
@@ -99,7 +99,7 @@
       "id": "starter-9",
       "type": "jumpPad",
       "x": 780,
-      "y": 15,
+      "y": 2,
       "rotation": 0,
       "color": "accent",
       "layer": 1

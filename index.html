@@ -7,6 +7,7 @@
   <meta name="description" content="GD Forge — мобильный редактор и генератор уровней в стиле Geometry Dash">
   <title>GD Forge — level lab</title>
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true">
@@ -47,6 +48,9 @@
         <button class="button button-ghost desktop-only" id="code-button" type="button">
           <svg><use href="#i-code"/></svg><span>Код</span>
         </button>
+        <button class="button button-ghost auto-button" id="auto-button" type="button" aria-label="Auto 3D level" title="Auto 3D level">
+          <svg><use href="#i-spark"/></svg><span>Auto 3D</span>
+        </button>
         <button class="button button-primary play-button" id="play-button" type="button">
           <svg><use href="#i-play"/></svg><span>Тест</span>
         </button>
@@ -60,7 +64,7 @@
       <aside class="panel palette-panel" aria-label="Палитра объектов">
         <div class="panel-heading">
           <div><span class="eyebrow">BUILD</span><h2>Объекты</h2></div>
-          <span class="count-badge" id="palette-count">8</span>
+          <span class="count-badge" id="palette-count">21</span>
         </div>
         <button class="tool-button select-tool active" type="button" data-type="select">
           <span class="tool-icon cursor-icon">↖</span><span><b>Выбор</b><small>Двигать и выделять</small></span>
@@ -70,10 +74,23 @@
           <button class="object-button" type="button" data-type="block"><span class="object-icon block-icon"></span><span>Блок</span><small>ID 1</small></button>
           <button class="object-button" type="button" data-type="spike"><span class="object-icon spike-icon"></span><span>Шип</span><small>ID 8</small></button>
           <button class="object-button" type="button" data-type="saw"><span class="object-icon saw-icon"></span><span>Пила</span><small>ID 88</small></button>
+          <button class="object-button" type="button" data-type="sawLarge"><span class="object-icon saw-icon"></span><span>Large saw</span><small>ID 1705</small></button>
+          <button class="object-button" type="button" data-type="sawMedium"><span class="object-icon saw-icon"></span><span>Medium saw</span><small>ID 1706</small></button>
+          <button class="object-button" type="button" data-type="sawSmall"><span class="object-icon saw-icon"></span><span>Small saw</span><small>ID 1707</small></button>
           <button class="object-button" type="button" data-type="jumpPad"><span class="object-icon pad-icon"></span><span>Пад</span><small>ID 35</small></button>
           <button class="object-button" type="button" data-type="jumpOrb"><span class="object-icon orb-icon"></span><span>Орб</span><small>ID 36</small></button>
-          <button class="object-button" type="button" data-type="gravityPortal"><span class="object-icon portal-icon"></span><span>Гравити</span><small>ID 10</small></button>
+          <button class="object-button" type="button" data-type="gravityPortal"><span class="object-icon portal-icon"></span><span>Blue gravity</span><small>ID 10</small></button>
+          <button class="object-button" type="button" data-type="gravityFlipPortal"><span class="object-icon portal-icon">↕</span><span>Yellow gravity</span><small>ID 11</small></button>
           <button class="object-button" type="button" data-type="cubePortal"><span class="object-icon cube-portal-icon"></span><span>Куб</span><small>ID 12</small></button>
+          <button class="object-button" type="button" data-type="shipPortal"><span class="object-icon portal-icon">S</span><span>Ship</span><small>ID 13</small></button>
+          <button class="object-button" type="button" data-type="ballPortal"><span class="object-icon portal-icon">B</span><span>Ball</span><small>ID 47</small></button>
+          <button class="object-button" type="button" data-type="wavePortal"><span class="object-icon portal-icon">W</span><span>Wave</span><small>ID 660</small></button>
+          <button class="object-button" type="button" data-type="ufoPortal"><span class="object-icon portal-icon">U</span><span>UFO</span><small>ID 111</small></button>
+          <button class="object-button" type="button" data-type="robotPortal"><span class="object-icon portal-icon">R</span><span>Robot</span><small>ID 745</small></button>
+          <button class="object-button" type="button" data-type="spiderPortal"><span class="object-icon portal-icon">Sp</span><span>Spider</span><small>ID 1331</small></button>
+          <button class="object-button" type="button" data-type="swingPortal"><span class="object-icon portal-icon">Sw</span><span>Swing</span><small>ID 1933</small></button>
+          <button class="object-button" type="button" data-type="miniPortal"><span class="object-icon portal-icon">M</span><span>Mini</span><small>ID 101</small></button>
+          <button class="object-button" type="button" data-type="bigPortal"><span class="object-icon portal-icon">Bg</span><span>Big</span><small>ID 99</small></button>
           <button class="object-button" type="button" data-type="coin"><span class="object-icon coin-icon">C</span><span>Монета</span><small>ID 1329</small></button>
         </div>
         <div class="palette-tip"><span class="tip-spark">✦</span><p>Выбери объект, затем нажми на сетку. На телефоне всё работает касанием.</p></div>
@@ -199,6 +216,51 @@
         <p class="fine-print">Для импорта нужна полная версия Geometry Dash. Browser preview не заменяет проверку файла в самом GD; перед экспериментами с локальным сохранением сделай резервную копию.</p>
         <div class="source-links"><a href="https://github.com/Spu7Nix/SPWN-language" target="_blank" rel="noreferrer">SPWN на GitHub ↗</a><a href="https://github.com/HJfod/GDShare" target="_blank" rel="noreferrer">GDShare — community путь ↗</a></div>
       </div>
+    </section>
+  </div>
+
+  <!-- Auto 3D / music-synchronized cinematic -->
+  <div class="modal-backdrop" id="auto-modal" hidden>
+    <section class="modal auto-modal" role="dialog" aria-modal="true" aria-labelledby="auto-title">
+      <header class="modal-header"><div><span class="eyebrow">NIGHT DRIVE / AUTO</span><h2 id="auto-title">Cinematic level studio</h2></div><button class="icon-button modal-close" type="button" data-close="auto-modal" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></header>
+      <div class="auto-track-card">
+        <div class="auto-track-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="auto-track-copy"><span class="eyebrow">NOW PLAYING · CC0 DARKSYNTH</span><h3 id="auto-track-title">Night Driving</h3><p id="auto-track-artist">HoliznaCC0</p></div>
+        <span class="auto-track-meta" id="auto-track-meta">95 BPM · 2:11 · CC0 1.0 Universal</span>
+      </div>
+      <p class="modal-intro">Полный трек с синхронизированной AUTO-хореографией, неоновым 3D-городом и сменой камер. Открытие окна не меняет editor; <b>Generate &amp; use</b> явно переносит уровень в редактор. Музыка проигрывается в браузере — она не встраивается в GD-файл.</p>
+      <div class="auto-controls">
+        <label>Seed<input id="auto-seed" type="number" value="42" min="1" max="999999"></label>
+        <label>Length<input id="auto-length" type="number" value="18000" min="12000" max="20000" step="1000"></label>
+        <button class="button button-primary" id="auto-generate" type="button">Generate &amp; use</button>
+      </div>
+      <div class="auto-stage">
+        <canvas id="auto-canvas" aria-label="Music-synchronized 3D AUTO preview"></canvas>
+        <div class="auto-vignette" aria-hidden="true"></div>
+        <div class="auto-fallback" id="auto-fallback" hidden>3D preview unavailable</div>
+        <div class="auto-stage-label">CINEMATIC AUTO · WEBGL · 3D</div>
+        <div class="auto-shot-label" id="auto-shot-label">ESTABLISHING SHOT</div>
+        <div class="auto-mode-label" id="auto-mode-label">CUBE</div>
+        <div class="auto-start-overlay" id="auto-start-overlay"><span class="overlay-kicker">SOUND ON · PRESS PLAY</span><b>YOUR NIGHT RUN</b><small>Music drives the route and the cameras</small></div>
+      </div>
+      <div class="auto-transport">
+        <button class="icon-button" id="auto-restart" type="button" aria-label="Restart music and AUTO"><svg><use href="#i-restart"/></svg></button>
+        <span class="auto-time" id="auto-current-time">0:00</span>
+        <input id="auto-timeline" class="auto-timeline" type="range" min="0" max="131.352" step="0.05" value="0" aria-label="Music timeline">
+        <span class="auto-time" id="auto-total-time">2:11</span>
+      </div>
+      <div class="auto-progress-track"><span id="auto-progress"></span></div>
+      <div class="auto-status-row"><span id="auto-stats">Generating…</span><span id="auto-play-state">READY · SOUND ON</span></div>
+      <div class="auto-actions">
+        <button class="button button-primary" id="auto-play" type="button"><svg><use href="#i-play"/></svg>Play cinematic</button>
+        <button class="button button-ghost" id="auto-camera" type="button" data-mode="cinematic">Follow camera</button>
+        <button class="button button-ghost" id="auto-hitboxes" type="button" aria-pressed="false">Hitboxes (approx)</button>
+        <button class="button button-ghost" id="auto-music-button" type="button">Use my music</button>
+        <button class="button button-ghost" id="auto-export" type="button">Download .gdlvl</button>
+      </div>
+      <input id="auto-music-file" type="file" accept="audio/*" hidden>
+      <div class="auto-audio-row"><button class="text-button" id="auto-mute" type="button" aria-pressed="false">Mute</button><label>Volume <input id="auto-volume" type="range" min="0" max="1" step="0.01" value="0.78"></label><a href="assets/music/night-driving.mp3" download>MP3 ↓</a><a href="assets/music/CREDITS.md" target="_blank" rel="noreferrer">Music credits ↗</a></div>
+      <p class="fine-print">Browser AUTO is choreography, not official GD physics. Advanced portal shapes and hitboxes are approximate. The .gdlvl export uses community object IDs and does not contain this MP3; test native import and audio in your target GD version.</p>
     </section>
   </div>
 

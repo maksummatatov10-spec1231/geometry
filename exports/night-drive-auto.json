@@ -1,0 +1,5249 @@
+{
+  "format": "gd-forge",
+  "version": 1,
+  "id": "night-drive-42",
+  "name": "Night Drive // AUTO",
+  "author": "GD Forge",
+  "description": "Night Driving — HoliznaCC0 · cinematic AUTO choreography · seed 42",
+  "theme": "midnight",
+  "length": 18000,
+  "speed": 1,
+  "bpm": 95,
+  "start": {
+    "x": 60,
+    "y": 15
+  },
+  "colors": {
+    "label": "Midnight",
+    "background": "#070b18",
+    "ground": "#111a2e",
+    "primary": "#65e6ff",
+    "secondary": "#ff4d9d",
+    "cyan": "#61e7ff",
+    "gold": "#ffd166"
+  },
+  "objects": [
+    {
+      "id": "night-1",
+      "type": "block",
+      "x": 60,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-2",
+      "type": "block",
+      "x": 90,
+      "y": 30,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-3",
+      "type": "block",
+      "x": 120,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-4",
+      "type": "jumpPad",
+      "x": 150,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-5",
+      "type": "shipPortal",
+      "x": 120,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-6",
+      "type": "block",
+      "x": 90,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-7",
+      "type": "block",
+      "x": 150,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-8",
+      "type": "block",
+      "x": 142.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-9",
+      "type": "block",
+      "x": 278.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-10",
+      "type": "spike",
+      "x": 312.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-11",
+      "type": "sawLarge",
+      "x": 399.375,
+      "y": 90,
+      "rotation": 30,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-12",
+      "type": "block",
+      "x": 365.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-13",
+      "type": "jumpPad",
+      "x": 505.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-14",
+      "type": "jumpOrb",
+      "x": 542.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-15",
+      "type": "block",
+      "x": 589.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-16",
+      "type": "block",
+      "x": 725.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-17",
+      "type": "spike",
+      "x": 759.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-18",
+      "type": "sawMedium",
+      "x": 846.375,
+      "y": 90,
+      "rotation": 90,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-19",
+      "type": "coin",
+      "x": 851.9625,
+      "y": 120,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-20",
+      "type": "block",
+      "x": 812.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-21",
+      "type": "jumpPad",
+      "x": 952.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-22",
+      "type": "jumpOrb",
+      "x": 989.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-23",
+      "type": "ballPortal",
+      "x": 1014,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-24",
+      "type": "block",
+      "x": 984,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-25",
+      "type": "block",
+      "x": 1044,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-26",
+      "type": "block",
+      "x": 1036.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-27",
+      "type": "block",
+      "x": 1172.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-28",
+      "type": "spike",
+      "x": 1206.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-29",
+      "type": "sawLarge",
+      "x": 1293.375,
+      "y": 120,
+      "rotation": 150,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-30",
+      "type": "block",
+      "x": 1259.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-31",
+      "type": "jumpPad",
+      "x": 1399.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-32",
+      "type": "jumpOrb",
+      "x": 1436.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-33",
+      "type": "block",
+      "x": 1483.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-34",
+      "type": "block",
+      "x": 1619.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-35",
+      "type": "spike",
+      "x": 1653.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-36",
+      "type": "sawMedium",
+      "x": 1740.375,
+      "y": 120,
+      "rotation": 210,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-37",
+      "type": "coin",
+      "x": 1745.9625,
+      "y": 135,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-38",
+      "type": "block",
+      "x": 1706.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-39",
+      "type": "jumpPad",
+      "x": 1846.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-40",
+      "type": "jumpOrb",
+      "x": 1883.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-41",
+      "type": "wavePortal",
+      "x": 1908,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-42",
+      "type": "block",
+      "x": 1878,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-43",
+      "type": "block",
+      "x": 1938,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-44",
+      "type": "block",
+      "x": 1930.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-45",
+      "type": "block",
+      "x": 2066.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-46",
+      "type": "spike",
+      "x": 2100.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-47",
+      "type": "sawLarge",
+      "x": 2187.375,
+      "y": 150,
+      "rotation": 270,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-48",
+      "type": "block",
+      "x": 2153.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-49",
+      "type": "jumpPad",
+      "x": 2293.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-50",
+      "type": "jumpOrb",
+      "x": 2330.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-51",
+      "type": "block",
+      "x": 2377.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-52",
+      "type": "block",
+      "x": 2513.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-53",
+      "type": "spike",
+      "x": 2547.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-54",
+      "type": "sawMedium",
+      "x": 2634.375,
+      "y": 150,
+      "rotation": 330,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-55",
+      "type": "coin",
+      "x": 2639.9625,
+      "y": 150,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-56",
+      "type": "block",
+      "x": 2600.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-57",
+      "type": "jumpPad",
+      "x": 2740.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-58",
+      "type": "jumpOrb",
+      "x": 2777.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-59",
+      "type": "ufoPortal",
+      "x": 2802,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-60",
+      "type": "block",
+      "x": 2772,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-61",
+      "type": "block",
+      "x": 2832,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-62",
+      "type": "block",
+      "x": 2824.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-63",
+      "type": "block",
+      "x": 2960.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-64",
+      "type": "spike",
+      "x": 2994.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-65",
+      "type": "sawLarge",
+      "x": 3081.375,
+      "y": 90,
+      "rotation": 390,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-66",
+      "type": "block",
+      "x": 3047.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-67",
+      "type": "jumpPad",
+      "x": 3187.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-68",
+      "type": "jumpOrb",
+      "x": 3224.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-69",
+      "type": "block",
+      "x": 3271.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-70",
+      "type": "block",
+      "x": 3407.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-71",
+      "type": "spike",
+      "x": 3441.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-72",
+      "type": "sawMedium",
+      "x": 3528.375,
+      "y": 90,
+      "rotation": 450,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-73",
+      "type": "block",
+      "x": 3494.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-74",
+      "type": "jumpPad",
+      "x": 3634.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-75",
+      "type": "jumpOrb",
+      "x": 3671.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-76",
+      "type": "robotPortal",
+      "x": 3696,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-77",
+      "type": "block",
+      "x": 3666,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-78",
+      "type": "block",
+      "x": 3726,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-79",
+      "type": "block",
+      "x": 3718.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-80",
+      "type": "block",
+      "x": 3854.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-81",
+      "type": "spike",
+      "x": 3888.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-82",
+      "type": "sawLarge",
+      "x": 3975.375,
+      "y": 120,
+      "rotation": 510,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-83",
+      "type": "block",
+      "x": 3941.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-84",
+      "type": "jumpPad",
+      "x": 4081.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-85",
+      "type": "jumpOrb",
+      "x": 4118.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-86",
+      "type": "block",
+      "x": 4165.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-87",
+      "type": "block",
+      "x": 4301.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-88",
+      "type": "spike",
+      "x": 4335.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-89",
+      "type": "sawMedium",
+      "x": 4422.375,
+      "y": 120,
+      "rotation": 570,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-90",
+      "type": "block",
+      "x": 4388.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-91",
+      "type": "jumpPad",
+      "x": 4528.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-92",
+      "type": "jumpOrb",
+      "x": 4565.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-93",
+      "type": "spiderPortal",
+      "x": 4590,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-94",
+      "type": "block",
+      "x": 4560,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-95",
+      "type": "block",
+      "x": 4620,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-96",
+      "type": "block",
+      "x": 4612.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-97",
+      "type": "block",
+      "x": 4748.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-98",
+      "type": "spike",
+      "x": 4782.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-99",
+      "type": "sawLarge",
+      "x": 4869.375,
+      "y": 150,
+      "rotation": 630,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-100",
+      "type": "block",
+      "x": 4835.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-101",
+      "type": "jumpPad",
+      "x": 4975.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-102",
+      "type": "jumpOrb",
+      "x": 5012.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-103",
+      "type": "block",
+      "x": 5059.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-104",
+      "type": "block",
+      "x": 5195.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-105",
+      "type": "spike",
+      "x": 5229.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-106",
+      "type": "sawMedium",
+      "x": 5316.375,
+      "y": 150,
+      "rotation": 690,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-107",
+      "type": "block",
+      "x": 5282.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-108",
+      "type": "jumpPad",
+      "x": 5422.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-109",
+      "type": "jumpOrb",
+      "x": 5459.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-110",
+      "type": "swingPortal",
+      "x": 5484,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-111",
+      "type": "block",
+      "x": 5454,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-112",
+      "type": "block",
+      "x": 5514,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-113",
+      "type": "block",
+      "x": 5506.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-114",
+      "type": "block",
+      "x": 5642.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-115",
+      "type": "spike",
+      "x": 5676.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-116",
+      "type": "sawLarge",
+      "x": 5763.375,
+      "y": 90,
+      "rotation": 750,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-117",
+      "type": "block",
+      "x": 5729.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-118",
+      "type": "jumpPad",
+      "x": 5869.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-119",
+      "type": "jumpOrb",
+      "x": 5906.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-120",
+      "type": "block",
+      "x": 5953.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-121",
+      "type": "block",
+      "x": 6089.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-122",
+      "type": "spike",
+      "x": 6123.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-123",
+      "type": "sawMedium",
+      "x": 6210.375,
+      "y": 90,
+      "rotation": 810,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-124",
+      "type": "block",
+      "x": 6176.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-125",
+      "type": "jumpPad",
+      "x": 6316.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-126",
+      "type": "jumpOrb",
+      "x": 6353.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-127",
+      "type": "miniPortal",
+      "x": 6378,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-128",
+      "type": "block",
+      "x": 6348,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-129",
+      "type": "block",
+      "x": 6408,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-130",
+      "type": "block",
+      "x": 6400.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-131",
+      "type": "block",
+      "x": 6536.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-132",
+      "type": "spike",
+      "x": 6570.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-133",
+      "type": "sawLarge",
+      "x": 6657.375,
+      "y": 120,
+      "rotation": 870,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-134",
+      "type": "block",
+      "x": 6623.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-135",
+      "type": "jumpPad",
+      "x": 6763.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-136",
+      "type": "jumpOrb",
+      "x": 6800.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-137",
+      "type": "block",
+      "x": 6847.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-138",
+      "type": "block",
+      "x": 6983.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-139",
+      "type": "spike",
+      "x": 7017.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-140",
+      "type": "sawMedium",
+      "x": 7104.375,
+      "y": 120,
+      "rotation": 930,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-141",
+      "type": "block",
+      "x": 7070.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-142",
+      "type": "jumpPad",
+      "x": 7210.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-143",
+      "type": "jumpOrb",
+      "x": 7247.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-144",
+      "type": "bigPortal",
+      "x": 7272,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-145",
+      "type": "block",
+      "x": 7242,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-146",
+      "type": "block",
+      "x": 7302,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-147",
+      "type": "block",
+      "x": 7294.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-148",
+      "type": "block",
+      "x": 7430.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-149",
+      "type": "spike",
+      "x": 7464.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-150",
+      "type": "sawLarge",
+      "x": 7551.375,
+      "y": 150,
+      "rotation": 990,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-151",
+      "type": "block",
+      "x": 7517.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-152",
+      "type": "jumpPad",
+      "x": 7657.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-153",
+      "type": "jumpOrb",
+      "x": 7694.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-154",
+      "type": "block",
+      "x": 7741.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-155",
+      "type": "block",
+      "x": 7877.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-156",
+      "type": "spike",
+      "x": 7911.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-157",
+      "type": "sawMedium",
+      "x": 7998.375,
+      "y": 150,
+      "rotation": 1050,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-158",
+      "type": "block",
+      "x": 7964.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-159",
+      "type": "jumpPad",
+      "x": 8104.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-160",
+      "type": "jumpOrb",
+      "x": 8141.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-161",
+      "type": "gravityFlipPortal",
+      "x": 8166,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-162",
+      "type": "block",
+      "x": 8136,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-163",
+      "type": "block",
+      "x": 8196,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-164",
+      "type": "block",
+      "x": 8188.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-165",
+      "type": "block",
+      "x": 8324.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-166",
+      "type": "spike",
+      "x": 8358.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-167",
+      "type": "sawLarge",
+      "x": 8445.375,
+      "y": 90,
+      "rotation": 1110,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-168",
+      "type": "block",
+      "x": 8411.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-169",
+      "type": "jumpPad",
+      "x": 8551.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-170",
+      "type": "jumpOrb",
+      "x": 8588.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-171",
+      "type": "block",
+      "x": 8635.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-172",
+      "type": "block",
+      "x": 8771.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-173",
+      "type": "spike",
+      "x": 8805.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-174",
+      "type": "sawMedium",
+      "x": 8892.375,
+      "y": 90,
+      "rotation": 1170,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-175",
+      "type": "block",
+      "x": 8858.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-176",
+      "type": "jumpPad",
+      "x": 8998.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-177",
+      "type": "jumpOrb",
+      "x": 9035.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-178",
+      "type": "cubePortal",
+      "x": 9060,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-179",
+      "type": "block",
+      "x": 9030,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-180",
+      "type": "block",
+      "x": 9090,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-181",
+      "type": "block",
+      "x": 9082.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-182",
+      "type": "block",
+      "x": 9218.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-183",
+      "type": "spike",
+      "x": 9252.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-184",
+      "type": "sawLarge",
+      "x": 9339.375,
+      "y": 120,
+      "rotation": 1230,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-185",
+      "type": "block",
+      "x": 9305.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-186",
+      "type": "jumpPad",
+      "x": 9445.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-187",
+      "type": "jumpOrb",
+      "x": 9482.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-188",
+      "type": "block",
+      "x": 9529.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-189",
+      "type": "block",
+      "x": 9665.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-190",
+      "type": "spike",
+      "x": 9699.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-191",
+      "type": "sawMedium",
+      "x": 9786.375,
+      "y": 120,
+      "rotation": 1290,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-192",
+      "type": "block",
+      "x": 9752.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-193",
+      "type": "jumpPad",
+      "x": 9892.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-194",
+      "type": "jumpOrb",
+      "x": 9929.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-195",
+      "type": "shipPortal",
+      "x": 9954,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-196",
+      "type": "block",
+      "x": 9924,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-197",
+      "type": "block",
+      "x": 9984,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-198",
+      "type": "block",
+      "x": 9976.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-199",
+      "type": "block",
+      "x": 10112.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-200",
+      "type": "spike",
+      "x": 10146.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-201",
+      "type": "sawLarge",
+      "x": 10233.375,
+      "y": 150,
+      "rotation": 1350,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-202",
+      "type": "block",
+      "x": 10199.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-203",
+      "type": "jumpPad",
+      "x": 10339.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-204",
+      "type": "jumpOrb",
+      "x": 10376.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-205",
+      "type": "block",
+      "x": 10423.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-206",
+      "type": "block",
+      "x": 10559.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-207",
+      "type": "spike",
+      "x": 10593.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-208",
+      "type": "sawMedium",
+      "x": 10680.375,
+      "y": 150,
+      "rotation": 1410,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-209",
+      "type": "block",
+      "x": 10646.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-210",
+      "type": "jumpPad",
+      "x": 10786.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-211",
+      "type": "jumpOrb",
+      "x": 10823.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-212",
+      "type": "ballPortal",
+      "x": 10848,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-213",
+      "type": "block",
+      "x": 10818,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-214",
+      "type": "block",
+      "x": 10878,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-215",
+      "type": "block",
+      "x": 10870.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-216",
+      "type": "block",
+      "x": 11006.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-217",
+      "type": "spike",
+      "x": 11040.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-218",
+      "type": "sawLarge",
+      "x": 11127.375,
+      "y": 90,
+      "rotation": 1470,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-219",
+      "type": "block",
+      "x": 11093.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-220",
+      "type": "jumpPad",
+      "x": 11233.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-221",
+      "type": "jumpOrb",
+      "x": 11270.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-222",
+      "type": "block",
+      "x": 11317.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-223",
+      "type": "block",
+      "x": 11453.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-224",
+      "type": "spike",
+      "x": 11487.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-225",
+      "type": "sawMedium",
+      "x": 11574.375,
+      "y": 90,
+      "rotation": 1530,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-226",
+      "type": "block",
+      "x": 11540.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-227",
+      "type": "jumpPad",
+      "x": 11680.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-228",
+      "type": "jumpOrb",
+      "x": 11717.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-229",
+      "type": "wavePortal",
+      "x": 11742,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-230",
+      "type": "block",
+      "x": 11712,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-231",
+      "type": "block",
+      "x": 11772,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-232",
+      "type": "block",
+      "x": 11764.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-233",
+      "type": "block",
+      "x": 11900.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-234",
+      "type": "spike",
+      "x": 11934.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-235",
+      "type": "sawLarge",
+      "x": 12021.375,
+      "y": 120,
+      "rotation": 1590,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-236",
+      "type": "block",
+      "x": 11987.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-237",
+      "type": "jumpPad",
+      "x": 12127.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-238",
+      "type": "jumpOrb",
+      "x": 12164.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-239",
+      "type": "block",
+      "x": 12211.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-240",
+      "type": "block",
+      "x": 12347.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-241",
+      "type": "spike",
+      "x": 12381.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-242",
+      "type": "sawMedium",
+      "x": 12468.375,
+      "y": 120,
+      "rotation": 1650,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-243",
+      "type": "block",
+      "x": 12434.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-244",
+      "type": "jumpPad",
+      "x": 12574.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-245",
+      "type": "jumpOrb",
+      "x": 12611.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-246",
+      "type": "ufoPortal",
+      "x": 12636,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-247",
+      "type": "block",
+      "x": 12606,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-248",
+      "type": "block",
+      "x": 12666,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-249",
+      "type": "block",
+      "x": 12658.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-250",
+      "type": "block",
+      "x": 12794.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-251",
+      "type": "spike",
+      "x": 12828.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-252",
+      "type": "sawLarge",
+      "x": 12915.375,
+      "y": 150,
+      "rotation": 1710,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-253",
+      "type": "block",
+      "x": 12881.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-254",
+      "type": "jumpPad",
+      "x": 13021.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-255",
+      "type": "jumpOrb",
+      "x": 13058.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-256",
+      "type": "block",
+      "x": 13105.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-257",
+      "type": "block",
+      "x": 13241.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-258",
+      "type": "spike",
+      "x": 13275.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-259",
+      "type": "sawMedium",
+      "x": 13362.375,
+      "y": 150,
+      "rotation": 1770,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-260",
+      "type": "block",
+      "x": 13328.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-261",
+      "type": "jumpPad",
+      "x": 13468.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-262",
+      "type": "jumpOrb",
+      "x": 13505.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-263",
+      "type": "robotPortal",
+      "x": 13530,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-264",
+      "type": "block",
+      "x": 13500,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-265",
+      "type": "block",
+      "x": 13560,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-266",
+      "type": "block",
+      "x": 13552.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-267",
+      "type": "block",
+      "x": 13688.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-268",
+      "type": "spike",
+      "x": 13722.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-269",
+      "type": "sawLarge",
+      "x": 13809.375,
+      "y": 90,
+      "rotation": 1830,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-270",
+      "type": "block",
+      "x": 13775.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-271",
+      "type": "jumpPad",
+      "x": 13915.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-272",
+      "type": "jumpOrb",
+      "x": 13952.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-273",
+      "type": "block",
+      "x": 13999.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-274",
+      "type": "block",
+      "x": 14135.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-275",
+      "type": "spike",
+      "x": 14169.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-276",
+      "type": "sawMedium",
+      "x": 14256.375,
+      "y": 90,
+      "rotation": 1890,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-277",
+      "type": "block",
+      "x": 14222.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-278",
+      "type": "jumpPad",
+      "x": 14362.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-279",
+      "type": "jumpOrb",
+      "x": 14399.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-280",
+      "type": "spiderPortal",
+      "x": 14424,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-281",
+      "type": "block",
+      "x": 14394,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-282",
+      "type": "block",
+      "x": 14454,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-283",
+      "type": "block",
+      "x": 14446.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-284",
+      "type": "block",
+      "x": 14582.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-285",
+      "type": "spike",
+      "x": 14616.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-286",
+      "type": "sawLarge",
+      "x": 14703.375,
+      "y": 120,
+      "rotation": 1950,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-287",
+      "type": "block",
+      "x": 14669.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-288",
+      "type": "jumpPad",
+      "x": 14809.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-289",
+      "type": "jumpOrb",
+      "x": 14846.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-290",
+      "type": "block",
+      "x": 14893.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-291",
+      "type": "block",
+      "x": 15029.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-292",
+      "type": "spike",
+      "x": 15063.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-293",
+      "type": "sawMedium",
+      "x": 15150.375,
+      "y": 120,
+      "rotation": 2010,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-294",
+      "type": "block",
+      "x": 15116.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-295",
+      "type": "jumpPad",
+      "x": 15256.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-296",
+      "type": "jumpOrb",
+      "x": 15293.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-297",
+      "type": "swingPortal",
+      "x": 15318,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-298",
+      "type": "block",
+      "x": 15288,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-299",
+      "type": "block",
+      "x": 15348,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-300",
+      "type": "block",
+      "x": 15340.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-301",
+      "type": "block",
+      "x": 15476.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-302",
+      "type": "spike",
+      "x": 15510.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-303",
+      "type": "sawLarge",
+      "x": 15597.375,
+      "y": 150,
+      "rotation": 2070,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-304",
+      "type": "block",
+      "x": 15563.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-305",
+      "type": "jumpPad",
+      "x": 15703.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-306",
+      "type": "jumpOrb",
+      "x": 15740.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-307",
+      "type": "block",
+      "x": 15787.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-308",
+      "type": "block",
+      "x": 15923.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-309",
+      "type": "spike",
+      "x": 15957.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-310",
+      "type": "sawMedium",
+      "x": 16044.375,
+      "y": 150,
+      "rotation": 2130,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-311",
+      "type": "block",
+      "x": 16010.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-312",
+      "type": "jumpPad",
+      "x": 16150.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-313",
+      "type": "jumpOrb",
+      "x": 16187.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-314",
+      "type": "miniPortal",
+      "x": 16212,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-315",
+      "type": "block",
+      "x": 16182,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-316",
+      "type": "block",
+      "x": 16242,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-317",
+      "type": "block",
+      "x": 16234.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-318",
+      "type": "block",
+      "x": 16370.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-319",
+      "type": "spike",
+      "x": 16404.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-320",
+      "type": "sawLarge",
+      "x": 16491.375,
+      "y": 90,
+      "rotation": 2190,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-321",
+      "type": "block",
+      "x": 16457.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-322",
+      "type": "jumpPad",
+      "x": 16597.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-323",
+      "type": "jumpOrb",
+      "x": 16634.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-324",
+      "type": "block",
+      "x": 16681.35,
+      "y": 240,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-325",
+      "type": "block",
+      "x": 16817.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-326",
+      "type": "spike",
+      "x": 16851.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-327",
+      "type": "sawMedium",
+      "x": 16938.375,
+      "y": 90,
+      "rotation": 2250,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-328",
+      "type": "block",
+      "x": 16904.85,
+      "y": 240,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-329",
+      "type": "jumpPad",
+      "x": 17044.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-330",
+      "type": "jumpOrb",
+      "x": 17081.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-331",
+      "type": "bigPortal",
+      "x": 17106,
+      "y": 45,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-332",
+      "type": "block",
+      "x": 17076,
+      "y": 180,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 2
+    },
+    {
+      "id": "night-333",
+      "type": "block",
+      "x": 17136,
+      "y": 210,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 2
+    },
+    {
+      "id": "night-334",
+      "type": "block",
+      "x": 17128.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-335",
+      "type": "block",
+      "x": 17264.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-336",
+      "type": "spike",
+      "x": 17298.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-337",
+      "type": "sawLarge",
+      "x": 17385.375,
+      "y": 120,
+      "rotation": 2310,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-338",
+      "type": "block",
+      "x": 17351.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-339",
+      "type": "jumpPad",
+      "x": 17491.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-340",
+      "type": "jumpOrb",
+      "x": 17528.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-341",
+      "type": "block",
+      "x": 17575.35,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-342",
+      "type": "block",
+      "x": 17711.685,
+      "y": 15,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "night-343",
+      "type": "spike",
+      "x": 17745.21,
+      "y": 15,
+      "rotation": 180,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-344",
+      "type": "sawMedium",
+      "x": 17832.375,
+      "y": 120,
+      "rotation": 2370,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "night-345",
+      "type": "block",
+      "x": 17798.85,
+      "y": 270,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 2
+    },
+    {
+      "id": "night-346",
+      "type": "jumpPad",
+      "x": 17938.5375,
+      "y": 2,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-347",
+      "type": "jumpOrb",
+      "x": 17975.415,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "night-348",
+      "type": "block",
+      "x": 17970,
+      "y": 75,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "night-349",
+      "type": "block",
+      "x": 18000,
+      "y": 105,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    }
+  ],
+  "music": {
+    "id": "night-driving",
+    "title": "Night Driving",
+    "artist": "HoliznaCC0",
+    "src": "assets/music/night-driving.mp3",
+    "duration": 131.352,
+    "bpm": 95,
+    "beatOffset": 8.87,
+    "gameplayStart": 8.87,
+    "gameplayEnd": 110.55,
+    "sampleRate": 48000,
+    "channels": 2,
+    "license": "CC0 1.0 Universal",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "artistUrl": "https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving",
+    "sourceUrl": "https://github.com/cwilliams5/matrix-music-visualizer/blob/main/music/07-holiznacc0-night-driving.mp3",
+    "sha256": "a0ca6a568ad101fac8a12d94679f10b4011e8c05941b5dd7fc13770fcfae598d"
+  },
+  "cinematic": {
+    "musicId": "night-driving",
+    "duration": 131.352,
+    "gameplayStart": 8.87,
+    "gameplayEnd": 110.55,
+    "beatOffset": 8.87,
+    "beatInterval": 0.631578947368421,
+    "totalBeats": 160,
+    "startX": 120,
+    "endX": 18000,
+    "unitsPerBeat": 111.75,
+    "sections": [
+      {
+        "index": 0,
+        "name": "IGNITION",
+        "mode": "ship",
+        "portal": "shipPortal",
+        "label": "SHIP",
+        "camera": "chase",
+        "startBeat": 0,
+        "endBeat": 8,
+        "startTime": 8.87,
+        "endTime": 13.922631578947367,
+        "startX": 120,
+        "endX": 1014
+      },
+      {
+        "index": 1,
+        "name": "NEON CURRENT",
+        "mode": "ball",
+        "portal": "ballPortal",
+        "label": "BALL",
+        "camera": "side",
+        "startBeat": 8,
+        "endBeat": 16,
+        "startTime": 13.922631578947367,
+        "endTime": 18.975263157894737,
+        "startX": 1014,
+        "endX": 1908
+      },
+      {
+        "index": 2,
+        "name": "CHROME RAIN",
+        "mode": "wave",
+        "portal": "wavePortal",
+        "label": "WAVE",
+        "camera": "low",
+        "startBeat": 16,
+        "endBeat": 24,
+        "startTime": 18.975263157894737,
+        "endTime": 24.027894736842104,
+        "startX": 1908,
+        "endX": 2802
+      },
+      {
+        "index": 3,
+        "name": "AFTERGLOW",
+        "mode": "ufo",
+        "portal": "ufoPortal",
+        "label": "UFO",
+        "camera": "orbit",
+        "startBeat": 24,
+        "endBeat": 32,
+        "startTime": 24.027894736842104,
+        "endTime": 29.08052631578947,
+        "startX": 2802,
+        "endX": 3696
+      },
+      {
+        "index": 4,
+        "name": "OVERDRIVE",
+        "mode": "robot",
+        "portal": "robotPortal",
+        "label": "ROBOT",
+        "camera": "chase",
+        "startBeat": 32,
+        "endBeat": 40,
+        "startTime": 29.08052631578947,
+        "endTime": 34.13315789473684,
+        "startX": 3696,
+        "endX": 4590
+      },
+      {
+        "index": 5,
+        "name": "MIDNIGHT RUN",
+        "mode": "spider",
+        "portal": "spiderPortal",
+        "label": "SPIDER",
+        "camera": "side",
+        "startBeat": 40,
+        "endBeat": 48,
+        "startTime": 34.13315789473684,
+        "endTime": 39.18578947368421,
+        "startX": 4590,
+        "endX": 5484
+      },
+      {
+        "index": 6,
+        "name": "GLITCH WAVE",
+        "mode": "swing",
+        "portal": "swingPortal",
+        "label": "SWING",
+        "camera": "dolly",
+        "startBeat": 48,
+        "endBeat": 56,
+        "startTime": 39.18578947368421,
+        "endTime": 44.23842105263157,
+        "startX": 5484,
+        "endX": 6378
+      },
+      {
+        "index": 7,
+        "name": "LAST LIGHT",
+        "mode": "mini",
+        "portal": "miniPortal",
+        "label": "MINI",
+        "camera": "overhead",
+        "startBeat": 56,
+        "endBeat": 64,
+        "startTime": 44.23842105263157,
+        "endTime": 49.29105263157894,
+        "startX": 6378,
+        "endX": 7272
+      },
+      {
+        "index": 8,
+        "name": "IGNITION",
+        "mode": "big",
+        "portal": "bigPortal",
+        "label": "BIG",
+        "camera": "low",
+        "startBeat": 64,
+        "endBeat": 72,
+        "startTime": 49.29105263157894,
+        "endTime": 54.34368421052631,
+        "startX": 7272,
+        "endX": 8166
+      },
+      {
+        "index": 9,
+        "name": "NEON CURRENT",
+        "mode": "gravity",
+        "portal": "gravityFlipPortal",
+        "label": "GRAVITY",
+        "camera": "orbit",
+        "startBeat": 72,
+        "endBeat": 80,
+        "startTime": 54.34368421052631,
+        "endTime": 59.39631578947368,
+        "startX": 8166,
+        "endX": 9060
+      },
+      {
+        "index": 10,
+        "name": "CHROME RAIN",
+        "mode": "cube",
+        "portal": "cubePortal",
+        "label": "CUBE",
+        "camera": "chase",
+        "startBeat": 80,
+        "endBeat": 88,
+        "startTime": 59.39631578947368,
+        "endTime": 64.44894736842105,
+        "startX": 9060,
+        "endX": 9954
+      },
+      {
+        "index": 11,
+        "name": "AFTERGLOW",
+        "mode": "ship",
+        "portal": "shipPortal",
+        "label": "SHIP",
+        "camera": "chase",
+        "startBeat": 88,
+        "endBeat": 96,
+        "startTime": 64.44894736842105,
+        "endTime": 69.50157894736842,
+        "startX": 9954,
+        "endX": 10848
+      },
+      {
+        "index": 12,
+        "name": "OVERDRIVE",
+        "mode": "ball",
+        "portal": "ballPortal",
+        "label": "BALL",
+        "camera": "side",
+        "startBeat": 96,
+        "endBeat": 104,
+        "startTime": 69.50157894736842,
+        "endTime": 74.55421052631579,
+        "startX": 10848,
+        "endX": 11742
+      },
+      {
+        "index": 13,
+        "name": "MIDNIGHT RUN",
+        "mode": "wave",
+        "portal": "wavePortal",
+        "label": "WAVE",
+        "camera": "low",
+        "startBeat": 104,
+        "endBeat": 112,
+        "startTime": 74.55421052631579,
+        "endTime": 79.60684210526315,
+        "startX": 11742,
+        "endX": 12636
+      },
+      {
+        "index": 14,
+        "name": "GLITCH WAVE",
+        "mode": "ufo",
+        "portal": "ufoPortal",
+        "label": "UFO",
+        "camera": "orbit",
+        "startBeat": 112,
+        "endBeat": 120,
+        "startTime": 79.60684210526315,
+        "endTime": 84.65947368421052,
+        "startX": 12636,
+        "endX": 13530
+      },
+      {
+        "index": 15,
+        "name": "LAST LIGHT",
+        "mode": "robot",
+        "portal": "robotPortal",
+        "label": "ROBOT",
+        "camera": "chase",
+        "startBeat": 120,
+        "endBeat": 128,
+        "startTime": 84.65947368421052,
+        "endTime": 89.7121052631579,
+        "startX": 13530,
+        "endX": 14424
+      },
+      {
+        "index": 16,
+        "name": "IGNITION",
+        "mode": "spider",
+        "portal": "spiderPortal",
+        "label": "SPIDER",
+        "camera": "side",
+        "startBeat": 128,
+        "endBeat": 136,
+        "startTime": 89.7121052631579,
+        "endTime": 94.76473684210526,
+        "startX": 14424,
+        "endX": 15318
+      },
+      {
+        "index": 17,
+        "name": "NEON CURRENT",
+        "mode": "swing",
+        "portal": "swingPortal",
+        "label": "SWING",
+        "camera": "dolly",
+        "startBeat": 136,
+        "endBeat": 144,
+        "startTime": 94.76473684210526,
+        "endTime": 99.81736842105263,
+        "startX": 15318,
+        "endX": 16212
+      },
+      {
+        "index": 18,
+        "name": "CHROME RAIN",
+        "mode": "mini",
+        "portal": "miniPortal",
+        "label": "MINI",
+        "camera": "overhead",
+        "startBeat": 144,
+        "endBeat": 152,
+        "startTime": 99.81736842105263,
+        "endTime": 104.87,
+        "startX": 16212,
+        "endX": 17106
+      },
+      {
+        "index": 19,
+        "name": "AFTERGLOW",
+        "mode": "big",
+        "portal": "bigPortal",
+        "label": "BIG",
+        "camera": "low",
+        "startBeat": 152,
+        "endBeat": 160,
+        "startTime": 104.87,
+        "endTime": 109.92263157894737,
+        "startX": 17106,
+        "endX": 18000
+      }
+    ],
+    "route": [
+      {
+        "index": 0,
+        "name": "IGNITION",
+        "mode": "ship",
+        "portal": "shipPortal",
+        "label": "SHIP",
+        "camera": "chase",
+        "startBeat": 0,
+        "endBeat": 8,
+        "startTime": 8.87,
+        "endTime": 13.922631578947367,
+        "startX": 120,
+        "endX": 1014,
+        "x": 120,
+        "y": 15
+      },
+      {
+        "index": 1,
+        "section": 0,
+        "beat": 0,
+        "time": 8.87,
+        "x": 120,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 2,
+        "section": 0,
+        "beat": 1,
+        "time": 9.50157894736842,
+        "x": 231.75,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 3,
+        "section": 0,
+        "beat": 2,
+        "time": 10.133157894736842,
+        "x": 343.5,
+        "y": 105,
+        "mode": "ship"
+      },
+      {
+        "index": 4,
+        "section": 0,
+        "beat": 3,
+        "time": 10.764736842105263,
+        "x": 455.25,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 5,
+        "section": 0,
+        "beat": 4,
+        "time": 11.396315789473682,
+        "x": 567,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 6,
+        "section": 0,
+        "beat": 5,
+        "time": 12.027894736842104,
+        "x": 678.75,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 7,
+        "section": 0,
+        "beat": 6,
+        "time": 12.659473684210525,
+        "x": 790.5,
+        "y": 105,
+        "mode": "ship"
+      },
+      {
+        "index": 8,
+        "section": 0,
+        "beat": 7,
+        "time": 13.291052631578946,
+        "x": 902.25,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 1,
+        "name": "NEON CURRENT",
+        "mode": "ball",
+        "portal": "ballPortal",
+        "label": "BALL",
+        "camera": "side",
+        "startBeat": 8,
+        "endBeat": 16,
+        "startTime": 13.922631578947367,
+        "endTime": 18.975263157894737,
+        "startX": 1014,
+        "endX": 1908,
+        "x": 1014,
+        "y": 15
+      },
+      {
+        "index": 10,
+        "section": 1,
+        "beat": 8,
+        "time": 13.922631578947367,
+        "x": 1014,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 11,
+        "section": 1,
+        "beat": 9,
+        "time": 14.554210526315789,
+        "x": 1125.75,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 12,
+        "section": 1,
+        "beat": 10,
+        "time": 15.18578947368421,
+        "x": 1237.5,
+        "y": 105,
+        "mode": "ball"
+      },
+      {
+        "index": 13,
+        "section": 1,
+        "beat": 11,
+        "time": 15.817368421052631,
+        "x": 1349.25,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 14,
+        "section": 1,
+        "beat": 12,
+        "time": 16.448947368421052,
+        "x": 1461,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 15,
+        "section": 1,
+        "beat": 13,
+        "time": 17.08052631578947,
+        "x": 1572.75,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 16,
+        "section": 1,
+        "beat": 14,
+        "time": 17.712105263157895,
+        "x": 1684.5,
+        "y": 105,
+        "mode": "ball"
+      },
+      {
+        "index": 17,
+        "section": 1,
+        "beat": 15,
+        "time": 18.343684210526312,
+        "x": 1796.25,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 2,
+        "name": "CHROME RAIN",
+        "mode": "wave",
+        "portal": "wavePortal",
+        "label": "WAVE",
+        "camera": "low",
+        "startBeat": 16,
+        "endBeat": 24,
+        "startTime": 18.975263157894737,
+        "endTime": 24.027894736842104,
+        "startX": 1908,
+        "endX": 2802,
+        "x": 1908,
+        "y": 15
+      },
+      {
+        "index": 19,
+        "section": 2,
+        "beat": 16,
+        "time": 18.975263157894737,
+        "x": 1908,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 20,
+        "section": 2,
+        "beat": 17,
+        "time": 19.606842105263155,
+        "x": 2019.75,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 21,
+        "section": 2,
+        "beat": 18,
+        "time": 20.23842105263158,
+        "x": 2131.5,
+        "y": 105,
+        "mode": "wave"
+      },
+      {
+        "index": 22,
+        "section": 2,
+        "beat": 19,
+        "time": 20.869999999999997,
+        "x": 2243.25,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 23,
+        "section": 2,
+        "beat": 20,
+        "time": 21.501578947368422,
+        "x": 2355,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 24,
+        "section": 2,
+        "beat": 21,
+        "time": 22.13315789473684,
+        "x": 2466.75,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 25,
+        "section": 2,
+        "beat": 22,
+        "time": 22.76473684210526,
+        "x": 2578.5,
+        "y": 105,
+        "mode": "wave"
+      },
+      {
+        "index": 26,
+        "section": 2,
+        "beat": 23,
+        "time": 23.396315789473682,
+        "x": 2690.25,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 3,
+        "name": "AFTERGLOW",
+        "mode": "ufo",
+        "portal": "ufoPortal",
+        "label": "UFO",
+        "camera": "orbit",
+        "startBeat": 24,
+        "endBeat": 32,
+        "startTime": 24.027894736842104,
+        "endTime": 29.08052631578947,
+        "startX": 2802,
+        "endX": 3696,
+        "x": 2802,
+        "y": 15
+      },
+      {
+        "index": 28,
+        "section": 3,
+        "beat": 24,
+        "time": 24.027894736842104,
+        "x": 2802,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 29,
+        "section": 3,
+        "beat": 25,
+        "time": 24.659473684210525,
+        "x": 2913.75,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 30,
+        "section": 3,
+        "beat": 26,
+        "time": 25.291052631578943,
+        "x": 3025.5,
+        "y": 105,
+        "mode": "ufo"
+      },
+      {
+        "index": 31,
+        "section": 3,
+        "beat": 27,
+        "time": 25.922631578947367,
+        "x": 3137.25,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 32,
+        "section": 3,
+        "beat": 28,
+        "time": 26.554210526315785,
+        "x": 3249,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 33,
+        "section": 3,
+        "beat": 29,
+        "time": 27.18578947368421,
+        "x": 3360.75,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 34,
+        "section": 3,
+        "beat": 30,
+        "time": 27.817368421052628,
+        "x": 3472.5,
+        "y": 105,
+        "mode": "ufo"
+      },
+      {
+        "index": 35,
+        "section": 3,
+        "beat": 31,
+        "time": 28.448947368421052,
+        "x": 3584.25,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 4,
+        "name": "OVERDRIVE",
+        "mode": "robot",
+        "portal": "robotPortal",
+        "label": "ROBOT",
+        "camera": "chase",
+        "startBeat": 32,
+        "endBeat": 40,
+        "startTime": 29.08052631578947,
+        "endTime": 34.13315789473684,
+        "startX": 3696,
+        "endX": 4590,
+        "x": 3696,
+        "y": 15
+      },
+      {
+        "index": 37,
+        "section": 4,
+        "beat": 32,
+        "time": 29.08052631578947,
+        "x": 3696,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 38,
+        "section": 4,
+        "beat": 33,
+        "time": 29.712105263157895,
+        "x": 3807.75,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 39,
+        "section": 4,
+        "beat": 34,
+        "time": 30.343684210526312,
+        "x": 3919.5,
+        "y": 105,
+        "mode": "robot"
+      },
+      {
+        "index": 40,
+        "section": 4,
+        "beat": 35,
+        "time": 30.975263157894737,
+        "x": 4031.25,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 41,
+        "section": 4,
+        "beat": 36,
+        "time": 31.606842105263155,
+        "x": 4143,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 42,
+        "section": 4,
+        "beat": 37,
+        "time": 32.23842105263158,
+        "x": 4254.75,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 43,
+        "section": 4,
+        "beat": 38,
+        "time": 32.87,
+        "x": 4366.5,
+        "y": 105,
+        "mode": "robot"
+      },
+      {
+        "index": 44,
+        "section": 4,
+        "beat": 39,
+        "time": 33.50157894736842,
+        "x": 4478.25,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 5,
+        "name": "MIDNIGHT RUN",
+        "mode": "spider",
+        "portal": "spiderPortal",
+        "label": "SPIDER",
+        "camera": "side",
+        "startBeat": 40,
+        "endBeat": 48,
+        "startTime": 34.13315789473684,
+        "endTime": 39.18578947368421,
+        "startX": 4590,
+        "endX": 5484,
+        "x": 4590,
+        "y": 15
+      },
+      {
+        "index": 46,
+        "section": 5,
+        "beat": 40,
+        "time": 34.13315789473684,
+        "x": 4590,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 47,
+        "section": 5,
+        "beat": 41,
+        "time": 34.76473684210526,
+        "x": 4701.75,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 48,
+        "section": 5,
+        "beat": 42,
+        "time": 35.39631578947368,
+        "x": 4813.5,
+        "y": 105,
+        "mode": "spider"
+      },
+      {
+        "index": 49,
+        "section": 5,
+        "beat": 43,
+        "time": 36.0278947368421,
+        "x": 4925.25,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 50,
+        "section": 5,
+        "beat": 44,
+        "time": 36.659473684210525,
+        "x": 5037,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 51,
+        "section": 5,
+        "beat": 45,
+        "time": 37.29105263157894,
+        "x": 5148.75,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 52,
+        "section": 5,
+        "beat": 46,
+        "time": 37.92263157894737,
+        "x": 5260.5,
+        "y": 105,
+        "mode": "spider"
+      },
+      {
+        "index": 53,
+        "section": 5,
+        "beat": 47,
+        "time": 38.554210526315785,
+        "x": 5372.25,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 6,
+        "name": "GLITCH WAVE",
+        "mode": "swing",
+        "portal": "swingPortal",
+        "label": "SWING",
+        "camera": "dolly",
+        "startBeat": 48,
+        "endBeat": 56,
+        "startTime": 39.18578947368421,
+        "endTime": 44.23842105263157,
+        "startX": 5484,
+        "endX": 6378,
+        "x": 5484,
+        "y": 15
+      },
+      {
+        "index": 55,
+        "section": 6,
+        "beat": 48,
+        "time": 39.18578947368421,
+        "x": 5484,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 56,
+        "section": 6,
+        "beat": 49,
+        "time": 39.81736842105263,
+        "x": 5595.75,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 57,
+        "section": 6,
+        "beat": 50,
+        "time": 40.44894736842105,
+        "x": 5707.5,
+        "y": 105,
+        "mode": "swing"
+      },
+      {
+        "index": 58,
+        "section": 6,
+        "beat": 51,
+        "time": 41.08052631578947,
+        "x": 5819.25,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 59,
+        "section": 6,
+        "beat": 52,
+        "time": 41.71210526315789,
+        "x": 5931,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 60,
+        "section": 6,
+        "beat": 53,
+        "time": 42.34368421052631,
+        "x": 6042.75,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 61,
+        "section": 6,
+        "beat": 54,
+        "time": 42.97526315789473,
+        "x": 6154.5,
+        "y": 105,
+        "mode": "swing"
+      },
+      {
+        "index": 62,
+        "section": 6,
+        "beat": 55,
+        "time": 43.606842105263155,
+        "x": 6266.25,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 7,
+        "name": "LAST LIGHT",
+        "mode": "mini",
+        "portal": "miniPortal",
+        "label": "MINI",
+        "camera": "overhead",
+        "startBeat": 56,
+        "endBeat": 64,
+        "startTime": 44.23842105263157,
+        "endTime": 49.29105263157894,
+        "startX": 6378,
+        "endX": 7272,
+        "x": 6378,
+        "y": 15
+      },
+      {
+        "index": 64,
+        "section": 7,
+        "beat": 56,
+        "time": 44.23842105263157,
+        "x": 6378,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 65,
+        "section": 7,
+        "beat": 57,
+        "time": 44.87,
+        "x": 6489.75,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 66,
+        "section": 7,
+        "beat": 58,
+        "time": 45.501578947368415,
+        "x": 6601.5,
+        "y": 105,
+        "mode": "mini"
+      },
+      {
+        "index": 67,
+        "section": 7,
+        "beat": 59,
+        "time": 46.13315789473684,
+        "x": 6713.25,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 68,
+        "section": 7,
+        "beat": 60,
+        "time": 46.76473684210526,
+        "x": 6825,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 69,
+        "section": 7,
+        "beat": 61,
+        "time": 47.39631578947368,
+        "x": 6936.75,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 70,
+        "section": 7,
+        "beat": 62,
+        "time": 48.0278947368421,
+        "x": 7048.5,
+        "y": 105,
+        "mode": "mini"
+      },
+      {
+        "index": 71,
+        "section": 7,
+        "beat": 63,
+        "time": 48.659473684210525,
+        "x": 7160.25,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 8,
+        "name": "IGNITION",
+        "mode": "big",
+        "portal": "bigPortal",
+        "label": "BIG",
+        "camera": "low",
+        "startBeat": 64,
+        "endBeat": 72,
+        "startTime": 49.29105263157894,
+        "endTime": 54.34368421052631,
+        "startX": 7272,
+        "endX": 8166,
+        "x": 7272,
+        "y": 15
+      },
+      {
+        "index": 73,
+        "section": 8,
+        "beat": 64,
+        "time": 49.29105263157894,
+        "x": 7272,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 74,
+        "section": 8,
+        "beat": 65,
+        "time": 49.92263157894736,
+        "x": 7383.75,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 75,
+        "section": 8,
+        "beat": 66,
+        "time": 50.554210526315785,
+        "x": 7495.5,
+        "y": 105,
+        "mode": "big"
+      },
+      {
+        "index": 76,
+        "section": 8,
+        "beat": 67,
+        "time": 51.1857894736842,
+        "x": 7607.25,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 77,
+        "section": 8,
+        "beat": 68,
+        "time": 51.81736842105263,
+        "x": 7719,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 78,
+        "section": 8,
+        "beat": 69,
+        "time": 52.448947368421045,
+        "x": 7830.75,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 79,
+        "section": 8,
+        "beat": 70,
+        "time": 53.08052631578947,
+        "x": 7942.5,
+        "y": 105,
+        "mode": "big"
+      },
+      {
+        "index": 80,
+        "section": 8,
+        "beat": 71,
+        "time": 53.71210526315789,
+        "x": 8054.25,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 9,
+        "name": "NEON CURRENT",
+        "mode": "gravity",
+        "portal": "gravityFlipPortal",
+        "label": "GRAVITY",
+        "camera": "orbit",
+        "startBeat": 72,
+        "endBeat": 80,
+        "startTime": 54.34368421052631,
+        "endTime": 59.39631578947368,
+        "startX": 8166,
+        "endX": 9060,
+        "x": 8166,
+        "y": 15
+      },
+      {
+        "index": 82,
+        "section": 9,
+        "beat": 72,
+        "time": 54.34368421052631,
+        "x": 8166,
+        "y": 15,
+        "mode": "gravity"
+      },
+      {
+        "index": 83,
+        "section": 9,
+        "beat": 73,
+        "time": 54.97526315789473,
+        "x": 8277.75,
+        "y": 15,
+        "mode": "gravity"
+      },
+      {
+        "index": 84,
+        "section": 9,
+        "beat": 74,
+        "time": 55.606842105263155,
+        "x": 8389.5,
+        "y": 105,
+        "mode": "gravity"
+      },
+      {
+        "index": 85,
+        "section": 9,
+        "beat": 75,
+        "time": 56.23842105263157,
+        "x": 8501.25,
+        "y": 15,
+        "mode": "gravity"
+      },
+      {
+        "index": 86,
+        "section": 9,
+        "beat": 76,
+        "time": 56.87,
+        "x": 8613,
+        "y": 15,
+        "mode": "gravity"
+      },
+      {
+        "index": 87,
+        "section": 9,
+        "beat": 77,
+        "time": 57.501578947368415,
+        "x": 8724.75,
+        "y": 15,
+        "mode": "gravity"
+      },
+      {
+        "index": 88,
+        "section": 9,
+        "beat": 78,
+        "time": 58.13315789473684,
+        "x": 8836.5,
+        "y": 105,
+        "mode": "gravity"
+      },
+      {
+        "index": 89,
+        "section": 9,
+        "beat": 79,
+        "time": 58.76473684210526,
+        "x": 8948.25,
+        "y": 15,
+        "mode": "gravity"
+      },
+      {
+        "index": 10,
+        "name": "CHROME RAIN",
+        "mode": "cube",
+        "portal": "cubePortal",
+        "label": "CUBE",
+        "camera": "chase",
+        "startBeat": 80,
+        "endBeat": 88,
+        "startTime": 59.39631578947368,
+        "endTime": 64.44894736842105,
+        "startX": 9060,
+        "endX": 9954,
+        "x": 9060,
+        "y": 15
+      },
+      {
+        "index": 91,
+        "section": 10,
+        "beat": 80,
+        "time": 59.39631578947368,
+        "x": 9060,
+        "y": 15,
+        "mode": "cube"
+      },
+      {
+        "index": 92,
+        "section": 10,
+        "beat": 81,
+        "time": 60.0278947368421,
+        "x": 9171.75,
+        "y": 15,
+        "mode": "cube"
+      },
+      {
+        "index": 93,
+        "section": 10,
+        "beat": 82,
+        "time": 60.65947368421052,
+        "x": 9283.5,
+        "y": 105,
+        "mode": "cube"
+      },
+      {
+        "index": 94,
+        "section": 10,
+        "beat": 83,
+        "time": 61.29105263157894,
+        "x": 9395.25,
+        "y": 15,
+        "mode": "cube"
+      },
+      {
+        "index": 95,
+        "section": 10,
+        "beat": 84,
+        "time": 61.92263157894736,
+        "x": 9507,
+        "y": 15,
+        "mode": "cube"
+      },
+      {
+        "index": 96,
+        "section": 10,
+        "beat": 85,
+        "time": 62.554210526315785,
+        "x": 9618.75,
+        "y": 15,
+        "mode": "cube"
+      },
+      {
+        "index": 97,
+        "section": 10,
+        "beat": 86,
+        "time": 63.1857894736842,
+        "x": 9730.5,
+        "y": 105,
+        "mode": "cube"
+      },
+      {
+        "index": 98,
+        "section": 10,
+        "beat": 87,
+        "time": 63.81736842105263,
+        "x": 9842.25,
+        "y": 15,
+        "mode": "cube"
+      },
+      {
+        "index": 11,
+        "name": "AFTERGLOW",
+        "mode": "ship",
+        "portal": "shipPortal",
+        "label": "SHIP",
+        "camera": "chase",
+        "startBeat": 88,
+        "endBeat": 96,
+        "startTime": 64.44894736842105,
+        "endTime": 69.50157894736842,
+        "startX": 9954,
+        "endX": 10848,
+        "x": 9954,
+        "y": 15
+      },
+      {
+        "index": 100,
+        "section": 11,
+        "beat": 88,
+        "time": 64.44894736842105,
+        "x": 9954,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 101,
+        "section": 11,
+        "beat": 89,
+        "time": 65.08052631578947,
+        "x": 10065.75,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 102,
+        "section": 11,
+        "beat": 90,
+        "time": 65.7121052631579,
+        "x": 10177.5,
+        "y": 105,
+        "mode": "ship"
+      },
+      {
+        "index": 103,
+        "section": 11,
+        "beat": 91,
+        "time": 66.34368421052632,
+        "x": 10289.25,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 104,
+        "section": 11,
+        "beat": 92,
+        "time": 66.97526315789473,
+        "x": 10401,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 105,
+        "section": 11,
+        "beat": 93,
+        "time": 67.60684210526315,
+        "x": 10512.75,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 106,
+        "section": 11,
+        "beat": 94,
+        "time": 68.23842105263158,
+        "x": 10624.5,
+        "y": 105,
+        "mode": "ship"
+      },
+      {
+        "index": 107,
+        "section": 11,
+        "beat": 95,
+        "time": 68.87,
+        "x": 10736.25,
+        "y": 15,
+        "mode": "ship"
+      },
+      {
+        "index": 12,
+        "name": "OVERDRIVE",
+        "mode": "ball",
+        "portal": "ballPortal",
+        "label": "BALL",
+        "camera": "side",
+        "startBeat": 96,
+        "endBeat": 104,
+        "startTime": 69.50157894736842,
+        "endTime": 74.55421052631579,
+        "startX": 10848,
+        "endX": 11742,
+        "x": 10848,
+        "y": 15
+      },
+      {
+        "index": 109,
+        "section": 12,
+        "beat": 96,
+        "time": 69.50157894736842,
+        "x": 10848,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 110,
+        "section": 12,
+        "beat": 97,
+        "time": 70.13315789473684,
+        "x": 10959.75,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 111,
+        "section": 12,
+        "beat": 98,
+        "time": 70.76473684210526,
+        "x": 11071.5,
+        "y": 105,
+        "mode": "ball"
+      },
+      {
+        "index": 112,
+        "section": 12,
+        "beat": 99,
+        "time": 71.39631578947368,
+        "x": 11183.25,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 113,
+        "section": 12,
+        "beat": 100,
+        "time": 72.0278947368421,
+        "x": 11295,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 114,
+        "section": 12,
+        "beat": 101,
+        "time": 72.65947368421052,
+        "x": 11406.75,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 115,
+        "section": 12,
+        "beat": 102,
+        "time": 73.29105263157895,
+        "x": 11518.5,
+        "y": 105,
+        "mode": "ball"
+      },
+      {
+        "index": 116,
+        "section": 12,
+        "beat": 103,
+        "time": 73.92263157894737,
+        "x": 11630.25,
+        "y": 15,
+        "mode": "ball"
+      },
+      {
+        "index": 13,
+        "name": "MIDNIGHT RUN",
+        "mode": "wave",
+        "portal": "wavePortal",
+        "label": "WAVE",
+        "camera": "low",
+        "startBeat": 104,
+        "endBeat": 112,
+        "startTime": 74.55421052631579,
+        "endTime": 79.60684210526315,
+        "startX": 11742,
+        "endX": 12636,
+        "x": 11742,
+        "y": 15
+      },
+      {
+        "index": 118,
+        "section": 13,
+        "beat": 104,
+        "time": 74.55421052631579,
+        "x": 11742,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 119,
+        "section": 13,
+        "beat": 105,
+        "time": 75.18578947368421,
+        "x": 11853.75,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 120,
+        "section": 13,
+        "beat": 106,
+        "time": 75.81736842105263,
+        "x": 11965.5,
+        "y": 105,
+        "mode": "wave"
+      },
+      {
+        "index": 121,
+        "section": 13,
+        "beat": 107,
+        "time": 76.44894736842106,
+        "x": 12077.25,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 122,
+        "section": 13,
+        "beat": 108,
+        "time": 77.08052631578947,
+        "x": 12189,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 123,
+        "section": 13,
+        "beat": 109,
+        "time": 77.7121052631579,
+        "x": 12300.75,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 124,
+        "section": 13,
+        "beat": 110,
+        "time": 78.34368421052632,
+        "x": 12412.5,
+        "y": 105,
+        "mode": "wave"
+      },
+      {
+        "index": 125,
+        "section": 13,
+        "beat": 111,
+        "time": 78.97526315789474,
+        "x": 12524.25,
+        "y": 15,
+        "mode": "wave"
+      },
+      {
+        "index": 14,
+        "name": "GLITCH WAVE",
+        "mode": "ufo",
+        "portal": "ufoPortal",
+        "label": "UFO",
+        "camera": "orbit",
+        "startBeat": 112,
+        "endBeat": 120,
+        "startTime": 79.60684210526315,
+        "endTime": 84.65947368421052,
+        "startX": 12636,
+        "endX": 13530,
+        "x": 12636,
+        "y": 15
+      },
+      {
+        "index": 127,
+        "section": 14,
+        "beat": 112,
+        "time": 79.60684210526315,
+        "x": 12636,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 128,
+        "section": 14,
+        "beat": 113,
+        "time": 80.23842105263158,
+        "x": 12747.75,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 129,
+        "section": 14,
+        "beat": 114,
+        "time": 80.87,
+        "x": 12859.5,
+        "y": 105,
+        "mode": "ufo"
+      },
+      {
+        "index": 130,
+        "section": 14,
+        "beat": 115,
+        "time": 81.50157894736842,
+        "x": 12971.25,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 131,
+        "section": 14,
+        "beat": 116,
+        "time": 82.13315789473684,
+        "x": 13083,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 132,
+        "section": 14,
+        "beat": 117,
+        "time": 82.76473684210526,
+        "x": 13194.75,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 133,
+        "section": 14,
+        "beat": 118,
+        "time": 83.39631578947369,
+        "x": 13306.5,
+        "y": 105,
+        "mode": "ufo"
+      },
+      {
+        "index": 134,
+        "section": 14,
+        "beat": 119,
+        "time": 84.0278947368421,
+        "x": 13418.25,
+        "y": 15,
+        "mode": "ufo"
+      },
+      {
+        "index": 15,
+        "name": "LAST LIGHT",
+        "mode": "robot",
+        "portal": "robotPortal",
+        "label": "ROBOT",
+        "camera": "chase",
+        "startBeat": 120,
+        "endBeat": 128,
+        "startTime": 84.65947368421052,
+        "endTime": 89.7121052631579,
+        "startX": 13530,
+        "endX": 14424,
+        "x": 13530,
+        "y": 15
+      },
+      {
+        "index": 136,
+        "section": 15,
+        "beat": 120,
+        "time": 84.65947368421052,
+        "x": 13530,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 137,
+        "section": 15,
+        "beat": 121,
+        "time": 85.29105263157895,
+        "x": 13641.75,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 138,
+        "section": 15,
+        "beat": 122,
+        "time": 85.92263157894737,
+        "x": 13753.5,
+        "y": 105,
+        "mode": "robot"
+      },
+      {
+        "index": 139,
+        "section": 15,
+        "beat": 123,
+        "time": 86.55421052631579,
+        "x": 13865.25,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 140,
+        "section": 15,
+        "beat": 124,
+        "time": 87.18578947368421,
+        "x": 13977,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 141,
+        "section": 15,
+        "beat": 125,
+        "time": 87.81736842105263,
+        "x": 14088.75,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 142,
+        "section": 15,
+        "beat": 126,
+        "time": 88.44894736842106,
+        "x": 14200.5,
+        "y": 105,
+        "mode": "robot"
+      },
+      {
+        "index": 143,
+        "section": 15,
+        "beat": 127,
+        "time": 89.08052631578947,
+        "x": 14312.25,
+        "y": 15,
+        "mode": "robot"
+      },
+      {
+        "index": 16,
+        "name": "IGNITION",
+        "mode": "spider",
+        "portal": "spiderPortal",
+        "label": "SPIDER",
+        "camera": "side",
+        "startBeat": 128,
+        "endBeat": 136,
+        "startTime": 89.7121052631579,
+        "endTime": 94.76473684210526,
+        "startX": 14424,
+        "endX": 15318,
+        "x": 14424,
+        "y": 15
+      },
+      {
+        "index": 145,
+        "section": 16,
+        "beat": 128,
+        "time": 89.7121052631579,
+        "x": 14424,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 146,
+        "section": 16,
+        "beat": 129,
+        "time": 90.34368421052632,
+        "x": 14535.75,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 147,
+        "section": 16,
+        "beat": 130,
+        "time": 90.97526315789473,
+        "x": 14647.5,
+        "y": 105,
+        "mode": "spider"
+      },
+      {
+        "index": 148,
+        "section": 16,
+        "beat": 131,
+        "time": 91.60684210526315,
+        "x": 14759.25,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 149,
+        "section": 16,
+        "beat": 132,
+        "time": 92.23842105263158,
+        "x": 14871,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 150,
+        "section": 16,
+        "beat": 133,
+        "time": 92.87,
+        "x": 14982.75,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 151,
+        "section": 16,
+        "beat": 134,
+        "time": 93.50157894736842,
+        "x": 15094.5,
+        "y": 105,
+        "mode": "spider"
+      },
+      {
+        "index": 152,
+        "section": 16,
+        "beat": 135,
+        "time": 94.13315789473684,
+        "x": 15206.25,
+        "y": 15,
+        "mode": "spider"
+      },
+      {
+        "index": 17,
+        "name": "NEON CURRENT",
+        "mode": "swing",
+        "portal": "swingPortal",
+        "label": "SWING",
+        "camera": "dolly",
+        "startBeat": 136,
+        "endBeat": 144,
+        "startTime": 94.76473684210526,
+        "endTime": 99.81736842105263,
+        "startX": 15318,
+        "endX": 16212,
+        "x": 15318,
+        "y": 15
+      },
+      {
+        "index": 154,
+        "section": 17,
+        "beat": 136,
+        "time": 94.76473684210526,
+        "x": 15318,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 155,
+        "section": 17,
+        "beat": 137,
+        "time": 95.39631578947369,
+        "x": 15429.75,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 156,
+        "section": 17,
+        "beat": 138,
+        "time": 96.0278947368421,
+        "x": 15541.5,
+        "y": 105,
+        "mode": "swing"
+      },
+      {
+        "index": 157,
+        "section": 17,
+        "beat": 139,
+        "time": 96.65947368421052,
+        "x": 15653.25,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 158,
+        "section": 17,
+        "beat": 140,
+        "time": 97.29105263157895,
+        "x": 15765,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 159,
+        "section": 17,
+        "beat": 141,
+        "time": 97.92263157894737,
+        "x": 15876.75,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 160,
+        "section": 17,
+        "beat": 142,
+        "time": 98.55421052631579,
+        "x": 15988.5,
+        "y": 105,
+        "mode": "swing"
+      },
+      {
+        "index": 161,
+        "section": 17,
+        "beat": 143,
+        "time": 99.18578947368421,
+        "x": 16100.25,
+        "y": 15,
+        "mode": "swing"
+      },
+      {
+        "index": 18,
+        "name": "CHROME RAIN",
+        "mode": "mini",
+        "portal": "miniPortal",
+        "label": "MINI",
+        "camera": "overhead",
+        "startBeat": 144,
+        "endBeat": 152,
+        "startTime": 99.81736842105263,
+        "endTime": 104.87,
+        "startX": 16212,
+        "endX": 17106,
+        "x": 16212,
+        "y": 15
+      },
+      {
+        "index": 163,
+        "section": 18,
+        "beat": 144,
+        "time": 99.81736842105263,
+        "x": 16212,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 164,
+        "section": 18,
+        "beat": 145,
+        "time": 100.44894736842105,
+        "x": 16323.75,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 165,
+        "section": 18,
+        "beat": 146,
+        "time": 101.08052631578947,
+        "x": 16435.5,
+        "y": 105,
+        "mode": "mini"
+      },
+      {
+        "index": 166,
+        "section": 18,
+        "beat": 147,
+        "time": 101.7121052631579,
+        "x": 16547.25,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 167,
+        "section": 18,
+        "beat": 148,
+        "time": 102.34368421052632,
+        "x": 16659,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 168,
+        "section": 18,
+        "beat": 149,
+        "time": 102.97526315789473,
+        "x": 16770.75,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 169,
+        "section": 18,
+        "beat": 150,
+        "time": 103.60684210526315,
+        "x": 16882.5,
+        "y": 105,
+        "mode": "mini"
+      },
+      {
+        "index": 170,
+        "section": 18,
+        "beat": 151,
+        "time": 104.23842105263158,
+        "x": 16994.25,
+        "y": 15,
+        "mode": "mini"
+      },
+      {
+        "index": 19,
+        "name": "AFTERGLOW",
+        "mode": "big",
+        "portal": "bigPortal",
+        "label": "BIG",
+        "camera": "low",
+        "startBeat": 152,
+        "endBeat": 160,
+        "startTime": 104.87,
+        "endTime": 109.92263157894737,
+        "startX": 17106,
+        "endX": 18000,
+        "x": 17106,
+        "y": 15
+      },
+      {
+        "index": 172,
+        "section": 19,
+        "beat": 152,
+        "time": 104.87,
+        "x": 17106,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 173,
+        "section": 19,
+        "beat": 153,
+        "time": 105.50157894736842,
+        "x": 17217.75,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 174,
+        "section": 19,
+        "beat": 154,
+        "time": 106.13315789473684,
+        "x": 17329.5,
+        "y": 105,
+        "mode": "big"
+      },
+      {
+        "index": 175,
+        "section": 19,
+        "beat": 155,
+        "time": 106.76473684210526,
+        "x": 17441.25,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 176,
+        "section": 19,
+        "beat": 156,
+        "time": 107.39631578947369,
+        "x": 17553,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 177,
+        "section": 19,
+        "beat": 157,
+        "time": 108.0278947368421,
+        "x": 17664.75,
+        "y": 15,
+        "mode": "big"
+      },
+      {
+        "index": 178,
+        "section": 19,
+        "beat": 158,
+        "time": 108.65947368421052,
+        "x": 17776.5,
+        "y": 105,
+        "mode": "big"
+      },
+      {
+        "index": 179,
+        "section": 19,
+        "beat": 159,
+        "time": 109.29105263157895,
+        "x": 17888.25,
+        "y": 15,
+        "mode": "big"
+      }
+    ]
+  },
+  "auto": {
+    "seed": 42,
+    "generator": "gd-forge-night-drive-v1",
+    "sections": 20,
+    "music": "night-driving",
+    "cinematic": true
+  }
+}

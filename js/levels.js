@@ -10,6 +10,10 @@ export const GRID = 30;
 export const LEVEL_FORMAT_VERSION = 1;
 // GD 2.2+ end trigger. Native .gdlvl export includes it at the finish marker.
 export const END_TRIGGER_ID = 3600;
+export const START_POSITION_ID = 31;
+// Game-exported levels place ground pads at y=2, then 32, 62, ... on the
+// 30-unit platform rows (rather than the block center row y=15).
+export const JUMP_PAD_GROUND_Y = 2;
 
 export const OBJECT_TYPES = Object.freeze({
   block: {
@@ -23,9 +27,21 @@ export const OBJECT_TYPES = Object.freeze({
   },
   saw: {
     // ID 88 is the large black sawblade; ID 17 is a short decorative rod.
-    // The 2.2 object catalog also has a separate Saw Blade variant (1705).
+    // The 2.2 object catalog also has separate Saw Blade variants.
     label: 'Пила', short: 'ПИЛА', gdId: 88, category: 'Опасности',
     color: 'secondary', description: 'Круглая опасность',
+  },
+  sawLarge: {
+    label: 'Large saw', short: 'S1', gdId: 1705, category: 'Опасности',
+    color: 'secondary', description: 'Large Saw Blade · community ID 1705',
+  },
+  sawMedium: {
+    label: 'Medium saw', short: 'S2', gdId: 1706, category: 'Опасности',
+    color: 'secondary', description: 'Medium Saw Blade · community ID 1706',
+  },
+  sawSmall: {
+    label: 'Small saw', short: 'S3', gdId: 1707, category: 'Опасности',
+    color: 'secondary', description: 'Small Saw Blade · community ID 1707',
   },
   jumpPad: {
     label: 'Джамп-пад', short: 'ПАД', gdId: 35, category: 'Механика',
@@ -36,18 +52,67 @@ export const OBJECT_TYPES = Object.freeze({
     color: 'accent', description: 'Прыжок в воздухе',
   },
   gravityPortal: {
-    label: 'Гравити-портал', short: 'ГРАВ', gdId: 10, category: 'Порталы',
-    color: 'cyan', description: 'Меняет направление гравитации',
+    label: 'Blue gravity', short: 'ГРАВ', gdId: 10, category: 'Порталы',
+    color: 'cyan', description: 'Blue Gravity Portal · community ID 10',
+  },
+  gravityFlipPortal: {
+    label: 'Yellow gravity', short: 'ГРАВ↑', gdId: 11, category: 'Порталы',
+    color: 'gold', description: 'Yellow Gravity Portal · community ID 11',
   },
   cubePortal: {
     label: 'Портал куба', short: 'КУБ', gdId: 12, category: 'Порталы',
     color: 'cyan', description: 'Возвращает режим куба',
+  },
+  shipPortal: {
+    label: 'Портал корабля', short: 'КОР', gdId: 13, category: 'Порталы',
+    color: 'cyan', description: 'Ship mode · visual preview only',
+  },
+  ballPortal: {
+    label: 'Ball-портал', short: 'BALL', gdId: 47, category: 'Порталы',
+    color: 'cyan', description: 'Ball mode · visual preview only',
+  },
+  wavePortal: {
+    label: 'Wave-портал', short: 'WAVE', gdId: 660, category: 'Порталы',
+    color: 'cyan', description: 'Wave mode · visual preview only',
+  },
+  ufoPortal: {
+    label: 'UFO-портал', short: 'UFO', gdId: 111, category: 'Порталы',
+    color: 'cyan', description: 'UFO mode · visual preview only',
+  },
+  robotPortal: {
+    label: 'Robot-портал', short: 'ROBOT', gdId: 745, category: 'Порталы',
+    color: 'cyan', description: 'Robot mode · visual preview only',
+  },
+  spiderPortal: {
+    label: 'Spider-портал', short: 'SPIDER', gdId: 1331, category: 'Порталы',
+    color: 'cyan', description: 'Spider mode · visual preview only',
+  },
+  swingPortal: {
+    label: 'Swing-портал', short: 'SWING', gdId: 1933, category: 'Порталы',
+    color: 'cyan', description: 'Swing mode · community ID 1933 · visual preview only',
+  },
+  miniPortal: {
+    label: 'Mini-портал', short: 'MINI', gdId: 101, category: 'Порталы',
+    color: 'cyan', description: 'Mini mode · visual preview only',
+  },
+  bigPortal: {
+    label: 'Big-портал', short: 'BIG', gdId: 99, category: 'Порталы',
+    color: 'cyan', description: 'Big mode · visual preview only',
   },
   coin: {
     label: 'Монета', short: 'МОН', gdId: 1329, category: 'Коллекционные',
     color: 'gold', description: 'Коллекционный предмет',
   },
 });
+
+const PORTAL_TYPE_SET = new Set([
+  'gravityPortal', 'gravityFlipPortal', 'cubePortal', 'shipPortal', 'ballPortal', 'wavePortal',
+  'ufoPortal', 'robotPortal', 'spiderPortal', 'swingPortal', 'miniPortal', 'bigPortal',
+]);
+
+export function isPortalType(type) {
+  return PORTAL_TYPE_SET.has(type);
+}
 
 export const THEMES = Object.freeze({
   synthwave: {
@@ -109,7 +174,10 @@ export function makeObject(type, x, y, extra = {}) {
 export function createLevel(options = {}) {
   const themeName = THEMES[options.theme] ? options.theme : 'synthwave';
   const theme = THEMES[themeName];
-  return {
+  const start = options.start && typeof options.start === 'object' ? options.start : {};
+  const startX = Number(start.x);
+  const startY = Number(start.y);
+  const level = {
     format: 'gd-forge',
     version: LEVEL_FORMAT_VERSION,
     id: options.id || uid('level'),
@@ -120,10 +188,21 @@ export function createLevel(options = {}) {
     length: Number(options.length) || 2400,
     speed: Number(options.speed) || 1,
     bpm: Number(options.bpm) || 140,
-    start: { x: 0, y: 15 },
+    start: {
+      ...start,
+      x: Number.isFinite(startX) ? startX : 60,
+      y: Number.isFinite(startY) ? startY : 15,
+    },
     colors: { ...theme, ...(options.colors || {}) },
     objects: Array.isArray(options.objects) ? options.objects : [],
   };
+  // Preview metadata is part of the editable document when it is supplied.
+  // Serializers intentionally ignore it, but JSON/share round-trips must not
+  // silently erase the music and cinematic route.
+  if (options.auto && typeof options.auto === 'object') level.auto = clone(options.auto);
+  if (options.music && typeof options.music === 'object') level.music = clone(options.music);
+  if (options.cinematic && typeof options.cinematic === 'object') level.cinematic = clone(options.cinematic);
+  return level;
 }
 
 /** A small, deterministic procedural level generator. */
@@ -182,7 +261,7 @@ export function createStarterLevel() {
     objects.push(makeObject('spike', x, 15));
     if (index % 2 === 0) objects.push(makeObject('coin', x, 90));
   });
-  objects.push(makeObject('jumpPad', 780, 15));
+  objects.push(makeObject('jumpPad', 780, JUMP_PAD_GROUND_Y));
   objects.push(makeObject('jumpOrb', 1500, 90));
   objects.push(makeObject('block', 1140, 75));
   objects.push(makeObject('block', 1170, 75));
@@ -192,6 +271,7 @@ export function createStarterLevel() {
     name: 'Neon Rush',
     description: 'A friendly first level. Tap, jump, and find the rhythm.',
     length: 2400,
+    start: { x: 60, y: 15 },
     objects,
     theme: 'synthwave',
     bpm: 140,
@@ -247,7 +327,11 @@ export function normalizeLevel(input) {
     speed: Math.max(0.5, Math.min(3, Number(source.speed) || 1)),
     bpm: Math.max(60, Math.min(240, Number(source.bpm) || 140)),
     colors: { ...THEMES[theme], ...(source.colors || {}) },
+    start: source.start,
     objects: normalizedObjects,
+    auto: source.auto,
+    music: source.music,
+    cinematic: source.cinematic,
   });
 }
 
@@ -294,38 +378,71 @@ export function levelToRawString(level, options = {}) {
   const header = [
     `kS38,${colorString}`,
     'kA13,0', 'kA15,0', 'kA16,0', 'kA14,', 'kA6,0', 'kA7,0',
-    'kA17,0', 'kA18,0', 'kS39,0', 'kA2,0', 'kA3,0', 'kA8,0',
-    `kA4,${speed}`, 'kA9,0', 'kA10,0', 'kA11,0', 'kA22,0',
+    'kA25,0', 'kA17,0', 'kA18,0', 'kS39,0', 'kA2,0', 'kA3,0', 'kA8,0',
+    `kA4,${speed}`, 'kA9,0', 'kA10,0', 'kA11,0', 'kA20,0', 'kA22,0',
+    // Documented compatibility defaults used by native 2.2-era samples.
+    // In particular kA40 enables the 2.2 gameplay changes for Swing and
+    // other newer portals instead of silently selecting legacy behavior.
+    'kA27,1', 'kA29,0', 'kA31,1', 'kA32,1', 'kA33,1', 'kA34,1',
+    'kA36,0', 'kA37,1', 'kA38,1', 'kA39,1', 'kA40,1', 'kA41,1',
+    'kA42,1', 'kA43,0', 'kA45,1',
   ].join(',');
   const objects = [...level.objects]
     .sort((a, b) => a.x - b.x)
     .map(object => {
       const definition = OBJECT_TYPES[object.type] || OBJECT_TYPES.block;
-      const mainChannel = object.color === 'secondary' ? 1006 : object.color === 'gold' ? 1004 : 1005;
+      const mainChannel = object.color === 'secondary' ? 1006 : object.color === 'gold' ? 1004 : object.color === 'cyan' ? 1002 : 1005;
       const layer = Number.isFinite(Number(object.layer)) ? Number(object.layer) : 1;
       const properties = [
         `1,${definition.gdId}`,
         `2,${number(object.x)}`,
         `3,${number(object.y)}`,
-        '4,0', '5,0', `6,${number(object.rotation)}`,
-        `20,${number(layer)}`,
-        `21,${mainChannel}`, '22,1006', '24,7',
       ];
-      // These are the effect/collectible flags emitted by GD's own object
-      // serializer. Key 12 is for secret coins, not user coins (ID 1329).
+      if (Number(object.rotation)) properties.push(`6,${number(object.rotation)}`);
+      if (layer !== 1) properties.push(`20,${number(layer)}`);
+      if (object.color) properties.push(`21,${mainChannel}`);
+      if (Number.isFinite(Number(object.zLayer))) properties.push(`24,${number(object.zLayer)}`);
+      // Key 12 is for secret coins, not user coins (ID 1329). Animation
+      // speed 107 is valid for the animated user-coin object.
       if (object.type === 'coin') properties.push('107,1', '36,1');
       else if (object.type === 'jumpOrb') properties.push('11,1', '36,1');
-      else if (['jumpPad', 'gravityPortal', 'cubePortal'].includes(object.type)) properties.push('36,1');
+      else if (object.type === 'jumpPad' || isPortalType(object.type)) properties.push('36,1');
       return properties.join(',');
     });
+
+  // A level-start header is not a Start Position object. GD needs a separate
+  // ID 31 record with kA9=1; real .gdlvl samples use the same gameplay keys.
+  if (options.includeStartPosition !== false) {
+    const start = level.start || {};
+    const startProperties = [
+      `1,${START_POSITION_ID}`,
+      `2,${number(start.x ?? 60)}`,
+      `3,${number(start.y ?? 15)}`,
+      '36,1',
+      `kA2,${number(start.gamemode ?? 0)}`,
+      `kA3,${number(start.mini ? 1 : 0)}`,
+      `kA8,${number(start.dual ? 1 : 0)}`,
+      `kA4,${speed}`,
+      'kA9,1',
+      'kA21,0',
+      `kA11,${number(start.flippedGravity ? 1 : 0)}`,
+      'kA22,0',
+    ];
+    objects.unshift(startProperties.join(','));
+  }
   if (options.includeEndTrigger) {
-    objects.push(`1,${END_TRIGGER_ID},2,${number(level.length)},3,15,36,1,487,1`);
+    // 460/461 suppress end effects/SFX; 487 is the instant end-trigger flag
+    // used by game-exported 2.2 samples.
+    objects.push(`1,${END_TRIGGER_ID},2,${number(level.length)},3,15,36,1,460,1,461,1,487,1`);
   }
   return `${header};${objects.length ? `${objects.join(';')};` : ''}`;
 }
 
 export function exportedObjectCount(level, options = {}) {
-  return (Array.isArray(level.objects) ? level.objects.length : 0) + (options.includeEndTrigger ? 1 : 0);
+  const objectCount = Array.isArray(level.objects) ? level.objects.length : 0;
+  return objectCount
+    + (options.includeStartPosition === false ? 0 : 1)
+    + (options.includeEndTrigger ? 1 : 0);
 }
 
 /**

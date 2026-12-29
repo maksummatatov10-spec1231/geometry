@@ -8,6 +8,10 @@
     "dev": "node server.js",
     "start": "node server.js",
     "test": "node --test",
-    "build:example": "node scripts/build-example.mjs"
+    "build:example": "node scripts/build-example.mjs",
+    "validate:example": "node scripts/validate-example.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
   }
 }

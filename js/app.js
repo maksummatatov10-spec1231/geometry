@@ -1,9 +1,11 @@
 import {
-  GRID, OBJECT_TYPES, THEMES, clone, createStarterLevel, createBlankLevel,
+  GRID, OBJECT_TYPES, THEMES, JUMP_PAD_GROUND_Y, isPortalType, clone, createStarterLevel, createBlankLevel,
   generateLevel, normalizeLevel, validateLevel, levelToRawString, levelToSpwn, exportGmd, exportGdlvl,
   encodeSharePayload, decodeSharePayload, fileSafeName, makeObject, safeColor, uid,
 } from './levels.js';
 import { GameEngine } from './game.js';
+import { generateNightDrivingLevel, NIGHT_DRIVE_DEFAULT_LENGTH, NIGHT_DRIVE_MIN_LENGTH, NIGHT_DRIVE_MAX_LENGTH } from './night-drive.js';
+import { NIGHT_DRIVING, formatTime } from './music.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -33,6 +35,13 @@ function loadInitialLevel() {
 }
 
 let level = loadInitialLevel();
+let autoLevel = null;
+let autoScene = null;
+let autoSceneLoading = null;
+let autoModalOpen = false;
+let autoPlaying = false;
+let autoMusicUrl = null;
+let autoLastTransportUpdate = 0;
 let selectedType = 'select';
 let selectedId = null;
 let zoom = 1;
@@ -102,7 +111,11 @@ function showToast(message, isError = false) {
 }
 
 function openModal(id) {
-  $$('.modal-backdrop').forEach(modal => { modal.hidden = modal.id !== id; });
+  $$('.modal-backdrop').forEach(modal => {
+    if (modal.id === id) return;
+    if (!modal.hidden) closeModal(modal.id);
+    else modal.hidden = true;
+  });
   const modal = document.getElementById(id);
   if (modal) modal.hidden = false;
 }
@@ -111,6 +124,13 @@ function closeModal(id) {
   const modal = document.getElementById(id);
   if (modal) modal.hidden = true;
   if (id === 'play-modal') game.stop();
+  if (id === 'auto-modal') {
+    autoModalOpen = false;
+    autoPlaying = false;
+    autoScene?.setPlaying(false);
+    autoScene?.setActive(false);
+    updateAutoPlaybackUI(false);
+  }
 }
 
 function downloadFile(content, filename, type = 'text/plain;charset=utf-8') {
@@ -123,6 +143,189 @@ function downloadFile(content, filename, type = 'text/plain;charset=utf-8') {
   anchor.click();
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function updateAutoStats() {
+  if (!autoLevel) return;
+  const music = autoLevel.music || NIGHT_DRIVING;
+  $('#auto-stats').textContent = `${autoLevel.objects.length} objects · ${autoLevel.cinematic?.sections.length || 0} scenes · seed ${autoLevel.auto?.seed || 42}`;
+  $('#auto-track-title').textContent = music.title;
+  $('#auto-track-artist').textContent = music.artist;
+  $('#auto-track-meta').textContent = `${music.bpm} BPM · ${formatTime(music.duration)} · ${music.license}`;
+  $('#auto-progress').style.width = '0%';
+  $('#auto-current-time').textContent = '0:00';
+  $('#auto-total-time').textContent = formatTime(music.duration);
+  $('#auto-timeline').max = String(music.duration);
+  $('#auto-timeline').value = '0';
+}
+
+function clearAutoMusic() {
+  if (autoMusicUrl) URL.revokeObjectURL(autoMusicUrl.url);
+  autoMusicUrl = null;
+}
+
+function regenerateAutoLevel({ applyToEditor = false } = {}) {
+  autoScene?.setPlaying(false);
+  clearAutoMusic();
+  const seed = Number($('#auto-seed').value) || 42;
+  const length = Number($('#auto-length').value) || NIGHT_DRIVE_DEFAULT_LENGTH;
+  autoLevel = generateNightDrivingLevel({ seed, length, music: NIGHT_DRIVING });
+  if (applyToEditor) {
+    level = autoLevel;
+    selectedId = null;
+    cameraX = 0;
+    resetHistory();
+  }
+  updateAutoStats();
+  autoScene?.setLevel(autoLevel);
+  return autoLevel;
+}
+
+function updateAutoTransport(time, duration, force = false) {
+  const now = performance.now();
+  if (!force && now - autoLastTransportUpdate < 90) return;
+  autoLastTransportUpdate = now;
+  const total = Number.isFinite(duration) && duration > 0 ? duration : autoLevel?.music?.duration || NIGHT_DRIVING.duration;
+  $('#auto-current-time').textContent = formatTime(time);
+  $('#auto-total-time').textContent = formatTime(total);
+  if (document.activeElement !== $('#auto-timeline')) $('#auto-timeline').value = String(Math.min(time, total));
+  $('#auto-timeline').max = String(total);
+}
+
+function updateAutoPlaybackUI(playing) {
+  autoPlaying = Boolean(playing);
+  $('#auto-play').innerHTML = `<svg><use href="#i-${autoPlaying ? 'pause' : 'play'}"/></svg>${autoPlaying ? 'Pause' : 'Play cinematic'}`;
+  $('#auto-play').classList.toggle('active', autoPlaying);
+  $('#auto-start-overlay').classList.toggle('hidden', autoPlaying);
+  $('#auto-play-state').textContent = autoPlaying ? 'PLAYING · SOUND ON' : 'READY · SOUND ON';
+}
+
+async function ensureAutoScene() {
+  if (autoScene) return autoScene;
+  if (autoSceneLoading) return autoSceneLoading;
+  autoSceneLoading = (async () => {
+    const { AutoLevelScene } = await import('./scene3d.js');
+    const scene = new AutoLevelScene($('#auto-canvas'), autoLevel, {
+      onProgress: progress => { $('#auto-progress').style.width = `${Math.round(progress * 100)}%`; },
+      onTime: (time, duration) => updateAutoTransport(time, duration),
+      onDuration: duration => {
+        $('#auto-total-time').textContent = formatTime(duration);
+        $('#auto-timeline').max = String(duration);
+      },
+      onState: state => updateAutoPlaybackUI(state.playing),
+      onShot: (label, section) => {
+        $('#auto-shot-label').textContent = section ? `${label} / ${section}` : label;
+      },
+      onMode: mode => { $('#auto-mode-label').textContent = mode.toUpperCase(); },
+      onMusic: music => {
+        $('#auto-track-title').textContent = music.title || 'Your music';
+        $('#auto-track-artist').textContent = music.artist || 'Local preview';
+        $('#auto-track-meta').textContent = 'USER TRACK · BROWSER PREVIEW ONLY';
+      },
+      onError: error => showToast(error.message, true),
+      onFallback: error => {
+        $('#auto-fallback').hidden = false;
+        $('#auto-fallback').textContent = `3D preview unavailable: ${error.message}. Music and AUTO transport still work.`;
+      },
+    });
+    await scene.init();
+    autoScene = scene;
+    autoScene.setShowHitboxes($('#auto-hitboxes').classList.contains('active'));
+    autoScene.setCameraMode($('#auto-camera').dataset.mode || 'cinematic');
+    if (scene.webglError) scene.setActive(true);
+    updateAutoTransport(scene.time, scene.getDuration(), true);
+    return autoScene;
+  })().finally(() => { autoSceneLoading = null; });
+  return autoSceneLoading;
+}
+
+async function openAutoModal() {
+  autoModalOpen = true;
+  regenerateAutoLevel();
+  openModal('auto-modal');
+  $('#auto-fallback').hidden = true;
+  $('#auto-start-overlay').classList.remove('hidden');
+  updateAutoPlaybackUI(false);
+  try {
+    const scene = await ensureAutoScene();
+    if (!autoModalOpen) {
+      scene.setActive(false);
+      return;
+    }
+    if (scene.level !== autoLevel) scene.setLevel(autoLevel);
+    if (scene.webglError) {
+      $('#auto-fallback').hidden = false;
+      $('#auto-fallback').textContent = `3D preview unavailable: ${scene.webglError.message}. Music and AUTO transport still work.`;
+    }
+    scene.setActive(true);
+    scene.setPlaying(false);
+    updateAutoPlaybackUI(false);
+  } catch (error) {
+    console.warn('Could not initialize the 3D scene:', error);
+    $('#auto-fallback').hidden = false;
+    $('#auto-fallback').textContent = `3D preview unavailable: ${error.message}. You can still export JSON and GDLVL.`;
+    showToast('3D preview unavailable — export is still available', true);
+  }
+}
+
+async function toggleAutoPlayback() {
+  try {
+    const scene = await ensureAutoScene();
+    const nextPlaying = !autoPlaying;
+    scene.setPlaying(nextPlaying);
+    updateAutoPlaybackUI(nextPlaying);
+  } catch (error) {
+    showToast(`3D preview unavailable: ${error.message}`, true);
+  }
+}
+
+function restartAutoPlayback() {
+  if (!autoScene) return;
+  autoScene.restart();
+  updateAutoTransport(0, autoScene.getDuration(), true);
+  updateAutoPlaybackUI(autoScene.playing);
+}
+
+function cycleAutoCamera() {
+  if (!autoScene) return;
+  const modes = ['cinematic', 'follow', 'overview'];
+  const current = $('#auto-camera').dataset.mode || 'cinematic';
+  const next = modes[(modes.indexOf(current) + 1) % modes.length] || 'cinematic';
+  $('#auto-camera').dataset.mode = next;
+  $('#auto-camera').textContent = next === 'cinematic' ? 'Follow camera' : next === 'follow' ? 'Overview' : 'Cinematic camera';
+  autoScene.setCameraMode(next);
+}
+
+async function useAutoMusic(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  let nextUrl = null;
+  try {
+    nextUrl = URL.createObjectURL(file);
+    const scene = await ensureAutoScene();
+    scene.setPlaying(false);
+    if (autoMusicUrl) URL.revokeObjectURL(autoMusicUrl.url);
+    autoMusicUrl = { url: nextUrl, src: nextUrl, title: file.name.replace(/\.[^.]+$/, ''), artist: 'Your music', custom: true };
+    nextUrl = null;
+    scene.setMusicSource(autoMusicUrl);
+    updateAutoPlaybackUI(false);
+    showToast('Your track is loaded for this browser preview');
+  } catch (error) {
+    if (nextUrl) URL.revokeObjectURL(nextUrl);
+    showToast(`Could not load music: ${error.message}`, true);
+  }
+  event.target.value = '';
+}
+
+async function exportAutoLevel() {
+  if (!autoLevel) regenerateAutoLevel();
+  try {
+    const content = await exportGdlvl(autoLevel);
+    downloadFile(content, `${fileSafeName(autoLevel.name)}.gdlvl`, 'text/plain;charset=utf-8');
+    showToast('.gdlvl downloaded — preview music is not embedded; GD import is not verified');
+  } catch (error) {
+    showToast(`Could not build .gdlvl: ${error.message}`, true);
+  }
 }
 
 async function copyText(text) {
@@ -183,14 +386,15 @@ function editorObjectMarkup(object) {
     shape = `<rect x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" rx="${2 * scale}" fill="${color}" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`;
   } else if (object.type === 'spike') {
     shape = `<polygon points="${x - size / 2},${y + size / 2} ${x},${y - size / 2} ${x + size / 2},${y + size / 2}" fill="${color}"/>`;
-  } else if (object.type === 'saw') {
+  } else if (object.type === 'saw' || object.type.startsWith('saw')) {
     shape = `<polygon points="${sawPath(x, y, size * 0.65)}" fill="${color}"/><circle cx="${x}" cy="${y}" r="${size * 0.2}" fill="#101522"/>`;
   } else if (object.type === 'jumpPad') {
     shape = `<rect x="${x - size / 2}" y="${y + size * 0.12}" width="${size}" height="${size * 0.35}" rx="${2 * scale}" fill="${color}"/><polygon points="${x - size * 0.32},${y + size * 0.08} ${x},${y - size * 0.38} ${x + size * 0.32},${y + size * 0.08}" fill="${color}"/>`;
   } else if (object.type === 'jumpOrb') {
     shape = `<circle cx="${x}" cy="${y}" r="${size * 0.43}" fill="none" stroke="${color}" stroke-width="${3 * scale}"/><circle cx="${x}" cy="${y}" r="${size * 0.16}" fill="${color}"/>`;
-  } else if (object.type === 'gravityPortal' || object.type === 'cubePortal') {
-    shape = `<rect x="${x - size * 0.42}" y="${y - size * 0.55}" width="${size * 0.84}" height="${size * 1.1}" rx="${size * 0.18}" fill="none" stroke="${color}" stroke-width="${2 * scale}"/><text x="${x}" y="${y + 4 * scale}" text-anchor="middle" fill="${color}" font-size="${14 * scale}" font-weight="700">${object.type === 'gravityPortal' ? '↑' : '□'}</text>`;
+  } else if (isPortalType(object.type)) {
+    const portalLabel = escapeHtml(OBJECT_TYPES[object.type]?.short?.slice(0, 2) || 'P');
+    shape = `<rect x="${x - size * 0.42}" y="${y - size * 0.55}" width="${size * 0.84}" height="${size * 1.1}" rx="${size * 0.18}" fill="none" stroke="${color}" stroke-width="${2 * scale}"/><text x="${x}" y="${y + 4 * scale}" text-anchor="middle" fill="${color}" font-size="${11 * scale}" font-weight="700">${portalLabel}</text>`;
   } else if (object.type === 'coin') {
     shape = `<circle cx="${x}" cy="${y}" r="${size * 0.38}" fill="${color}"/><text x="${x}" y="${y + 4 * scale}" text-anchor="middle" fill="#6b4b00" font-size="${13 * scale}" font-weight="900">C</text>`;
   }
@@ -306,6 +510,7 @@ function renderStats() {
 }
 
 function renderAll() {
+  $('#palette-count').textContent = String(Object.keys(OBJECT_TYPES).length);
   $$('.object-button').forEach(button => button.classList.toggle('active', button.dataset.type === selectedType));
   $('.select-tool').classList.toggle('active', selectedType === 'select');
   renderEditor();
@@ -341,10 +546,17 @@ function eventWorld(event) {
   };
 }
 
+function snappedY(type, value, minimum = 15) {
+  if (type === 'jumpPad') {
+    return Math.max(JUMP_PAD_GROUND_Y, Math.round((value - JUMP_PAD_GROUND_Y) / 30) * 30 + JUMP_PAD_GROUND_Y);
+  }
+  return Math.max(minimum, Math.round(value / 15) * 15);
+}
+
 function addObjectAt(point) {
   if (selectedType === 'select' || !OBJECT_TYPES[selectedType]) return;
   const x = Math.max(0, Math.min(level.length, Math.round(point.x / 15) * 15));
-  const y = Math.max(15, Math.min(450, Math.round(point.y / 15) * 15));
+  const y = Math.min(450, snappedY(selectedType, point.y));
   const object = makeObject(selectedType, x, y);
   level.objects.push(object);
   selectedId = object.id;
@@ -381,7 +593,7 @@ svg.addEventListener('pointermove', event => {
     if (!object) return;
     const point = eventWorld(event);
     const x = Math.max(0, Math.min(level.length, Math.round(point.x / 15) * 15));
-    const y = Math.max(0, Math.min(450, Math.round(point.y / 15) * 15));
+    const y = Math.min(450, snappedY(object.type, point.y, 0));
     if (x !== object.x || y !== object.y) {
       object.x = x;
       object.y = y;
@@ -567,6 +779,43 @@ $('#download-code').addEventListener('click', async () => {
 });
 
 $('#export-button').addEventListener('click', () => openModal('export-modal'));
+$('#auto-button').addEventListener('click', openAutoModal);
+$('#auto-generate').addEventListener('click', async () => {
+  regenerateAutoLevel({ applyToEditor: true });
+  showToast('Night Drive AUTO regenerated');
+  try { await ensureAutoScene(); } catch (error) { showToast(`3D preview unavailable: ${error.message}`, true); }
+});
+$('#auto-play').addEventListener('click', toggleAutoPlayback);
+$('#auto-restart').addEventListener('click', restartAutoPlayback);
+$('#auto-timeline').addEventListener('input', event => {
+  autoScene?.seek(Number(event.target.value));
+  updateAutoTransport(Number(event.target.value), autoScene?.getDuration(), true);
+});
+$('#auto-camera').addEventListener('click', () => {
+  if (!autoScene) {
+    showToast('Open the 3D preview first', true);
+    return;
+  }
+  cycleAutoCamera();
+});
+$('#auto-hitboxes').addEventListener('click', async () => {
+  const button = $('#auto-hitboxes');
+  const active = !button.classList.contains('active');
+  button.classList.toggle('active', active);
+  button.setAttribute('aria-pressed', String(active));
+  try { (await ensureAutoScene()).setShowHitboxes(active); }
+  catch (error) { showToast(`3D preview unavailable: ${error.message}`, true); }
+});
+$('#auto-music-button').addEventListener('click', () => $('#auto-music-file').click());
+$('#auto-music-file').addEventListener('change', useAutoMusic);
+$('#auto-mute').addEventListener('click', () => {
+  const muted = !autoScene?.muted;
+  autoScene?.setMuted(muted);
+  $('#auto-mute').textContent = muted ? 'Unmute' : 'Mute';
+  $('#auto-mute').setAttribute('aria-pressed', String(muted));
+});
+$('#auto-volume').addEventListener('input', event => autoScene?.setVolume(Number(event.target.value)));
+$('#auto-export').addEventListener('click', exportAutoLevel);
 $('#download-json').addEventListener('click', () => {
   downloadFile(JSON.stringify(level, null, 2), `${fileSafeName(level.name)}.json`, 'application/json');
   showToast('JSON исходник скачан');
@@ -653,6 +902,7 @@ $$('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', eve
 document.addEventListener('keydown', event => {
   const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
   const playOpen = !$('#play-modal').hidden;
+  const autoOpen = !$('#auto-modal').hidden;
   if (event.key === 'Escape') {
     const open = $$('.modal-backdrop').find(modal => !modal.hidden);
     if (open) closeModal(open.id);
@@ -677,7 +927,9 @@ document.addEventListener('keydown', event => {
   }
   if (event.code === 'Space') {
     event.preventDefault();
-    if (playOpen) game.jump(); else openPlaytest();
+    if (playOpen) game.jump();
+    else if (autoOpen) toggleAutoPlayback();
+    else openPlaytest();
   }
   if (event.key.toLowerCase() === 'r' && playOpen) game.restart();
 });

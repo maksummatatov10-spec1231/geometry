@@ -1,10 +1,11 @@
 # GD Forge
 
-Мобильный редактор и генератор уровней в стиле Geometry Dash. Проект работает без зависимостей и без backend: JSON хранится в `localStorage`, а playtest запускается в браузере. Для готового файла есть нативный формат **`.gdlvl` (GD 2.209+)**, а также community `.gmd` и объектный SPWN-сценарий. Реальный импорт в Geometry Dash на твоём устройстве ещё не проверен.
+Мобильный редактор и генератор уровней в стиле Geometry Dash. Проект работает без backend: JSON хранится в `localStorage`, а playtest запускается в браузере. Для визуального auto-preview используется локальный Three.js; для готового файла есть нативный контейнер **`.gdlvl` (цель — GD 2.209+)**, а также community `.gmd` и объектный SPWN-сценарий. **Реальный импорт в Geometry Dash на Android и playtest в самой игре ещё не проверены.**
 
 ## Запуск
 
 ```bash
+npm install
 npm run dev
 ```
 
@@ -15,24 +16,61 @@ npm run dev
 - визуальная постановка блоков, шипов, пил, падов, орбов, порталов и монет;
 - перетаскивание объектов, сетка, зум, отмена/повтор, дублирование и удаление;
 - генератор процедурных уровней по `seed`, длине и плотности;
+- **Night Drive AUTO**: полный CC0-трек **Night Driving — HoliznaCC0**, 95 BPM grid, неоновый 3D-город, portal-specific player shapes, automatic camera cuts, play/pause/seek/restart, volume и загрузка своей музыки для browser preview;
 - редактирование JSON, тем и цветов;
 - браузерный playtest с касанием, попытками, монетами и финишем;
 - экспорт `.json`, raw level string `.txt`, нативный `.gdlvl`, community `.gmd` и SPWN `.spwn`;
 - ссылка на уровень для открытия того же preview на другом устройстве.
 
-**Важно:** браузерный playtest — это упрощённый preview, а не официальный Geometry Dash client. Он не гарантирует совпадение физики, триггеров и визуального результата с игрой.
+**Важно:** браузерный playtest — это упрощённый preview, а не официальный Geometry Dash client. Он не гарантирует совпадение физики, триггеров, hitboxes и визуального результата с игрой. Advanced portal physics не эмулируется.
 
-## Готовый файл для Geometry Dash
+## Night Drive AUTO / music-synchronized 3D
 
-- **`exports/neon-rush.gdlvl`** — основной файл для **Geometry Dash 2.209 и новее**. Внутри 14 объектов starter-level и end trigger в точке финиша (всего 15 записей).
-- **`exports/neon-rush.gmd`** — тот же XML-уровень в community-формате для экспериментального импорта через Geode/GDShare; это не гарантия работы на старой версии GD.
-- **`exports/neon-rush.json`** — редактируемый исходник того же примера.
+1. Нажми **Auto 3D** в шапке. Открывается **Night Drive // AUTO** с треком **Night Driving — HoliznaCC0** (CC0).
+2. Выбери `seed` и `length` (12000–20000 units; по умолчанию 18000).
+3. **Generate & use** создаёт deterministic level и явно переносит его в редактор. Само открытие modal не перезаписывает текущий уровень.
+4. **Play cinematic** запускает MP3 и AUTO одновременно. Timeline позволяет перемотать трек; restart, mute и volume работают отдельно.
+5. Кнопка camera переключает `Cinematic` / `Follow` / `Overview`. В cinematic-режиме камера автоматически меняет chase, side, low, orbit, dolly и overhead shots на музыкальных секциях. Перетаскивание и wheel дают pan/zoom.
+6. **Use my music** загружает локальный audio-файл только для этого browser preview. Он не сохраняется в уровне и не отправляется на сервер.
+7. **Hitboxes (approx)** показывает приблизительные boxes для design review — это не official GD collision data.
+8. **Download .gdlvl** экспортирует текущий auto-уровень из modal. MP3 не встраивается в файл.
 
-В GD 2.209+ открой **My Levels → Import** и выбери `.gdlvl`. На Android сначала сохрани файл в **Files/Downloads**, затем выбери его в файловом picker игры. Мы проверили gzip/XML/level-string round-trip и разбор обоих файлов независимым декодером и `gmdkit`, но **не открывали файл в самом Geometry Dash**. Если у тебя другая версия игры, напиши её — формат импорта зависит от версии.
+Если WebGL unavailable, появляется fallback; музыка, transport controls и экспорт JSON/GDLVL остаются доступными. Three.js и postprocessing загружаются локально из `node_modules`, без CDN. Сервер поддерживает byte ranges для seeking в MP3.
 
-Пересобрать пример можно командой `npm run build:example`.
+Music credit and license: [`assets/music/CREDITS.md`](assets/music/CREDITS.md). Original track: [Free Music Archive](https://freemusicarchive.org/music/holiznacc0/only-in-the-milky-way-part-3/night-driving).
 
-В каталоге объектов используется регулярный spike **ID 8** (не декоративный pillar ID 7) и large black sawblade **ID 88** (не short rod ID 17). IDs pad/orb — 35/36. Это community object catalog references: вариант объекта и совместимость зависят от версии GD, поэтому перед экспортом сверь их в редакторе целевой версии.
+## Готовые файлы для Geometry Dash
+
+- **`exports/night-drive-auto.gdlvl`** / `.gmd` / `.json` — experimental Night Drive candidate: seed `42`, length `18000`, 349 editable objects + start/end = **351 raw records**, exactly 3 user coins. JSON содержит music metadata и cinematic route; MP3 отдельно в `assets/music/` и не встраивается в уровень.
+- **`exports/neon-circuit-3d.gdlvl`** — основной large auto candidate для **Geometry Dash 2.209+**: seed `42`, length `6000`, 160 editable objects, одна Start Position (`ID 31`) и один End Trigger (`ID 3600`), всего **162 raw records**, ровно 3 user coins.
+- **`exports/neon-circuit-3d.gmd`** — тот же уровень в community GMD wrapper для экспериментального Geode/GDShare import; это не гарантия работы на конкретной версии GD.
+- **`exports/neon-circuit-3d.json`** — редактируемый исходник auto-уровня.
+- **`exports/neon-rush.gdlvl`**, `.gmd`, `.json` — starter candidate: 14 objects + start + end = **16 records**.
+
+В GD 2.209+ открой **My Levels → Import** и выбери `.gdlvl`. На Android сначала сохрани файл в **Files/Downloads**, затем выбери его в файловом picker игры. Мы проверили gzip/XML/level-string decoding, independent artifact validation и разбор обоих formats `gmdkit`, но **не открывали файлы в самом Geometry Dash**. Structural validation не доказывает acceptance RobTop importer или beatability; перед экспериментами сделай резервную копию локального save.
+
+Пересобрать и проверить примеры:
+
+```bash
+npm run build:example
+npm run validate:example
+```
+
+### Object catalog used by the generator
+
+| Object | Community GD ID |
+| --- | ---: |
+| Standard block / regular spike | 1 / 8 |
+| Large black saw / Saw Blade variants | 88 / 1705 / 1706 / 1707 |
+| Yellow jump pad / orb | 35 / 36 |
+| Blue gravity / yellow gravity | 10 / 11 |
+| Cube / ship / ball / wave portals | 12 / 13 / 47 / 660 |
+| UFO / robot / spider / swing portals | 111 / 745 / 1331 / 1933 |
+| Mini / big size portals | 101 / 99 |
+| User coin | 1329 |
+| Start Position / End Trigger | 31 / 3600 |
+
+These are community-maintained catalog references, not an official RobTop specification. Ground pads use the game-exported `y=2, 32, 62, …` rows; the end trigger includes the `460/461/487` flags seen in 2.2 samples. Object variants and compatibility still depend on the target GD version; verify them in that editor before publishing.
 
 ## Вариант A: быстро проверить на Android
 
@@ -77,26 +115,39 @@ extract obj_props
 
 Для экспериментального импорта community-файла нужны полная версия Geometry Dash, **Geode** и **GDShare**; GD Lite не поддерживает Geode. Этот путь и совместимость конкретного `.gmd` с твоей версией игры не проверены на Android. Сначала сделай резервную копию и пробуй импорт только в копии уровня. Это не замена SPWN и не официальная функция RobTop.
 
-Дополнительный JavaScript-генератор [G.js](https://github.com/g-js-api/G.js) также требует отдельной проверки API и экспорта; он не включён в подтверждённый рабочий путь.
-
-## Тесты
+## Тесты и исследования
 
 ```bash
 npm test
+npm run validate:example
 ```
 
-Тесты проверяют детерминированный генератор, нормализацию JSON, raw level string, share payload, GMD wrapper, native `.gdlvl` wrapper и regression checks для object IDs. Они не заменяют реальный `spwn build`, импорт и тест в самом Geometry Dash на Android.
+Тесты проверяют deterministic generators, normalization, raw level strings, share payloads, GMD/native wrappers, object IDs, Start Position emission, compatibility header defaults, camera framing math, complete auto scene graph, bundled MP3 metadata, music/JSON round-trips и cinematic route/camera director. Artifact validation independently decodes the actual `.gdlvl` and `.gmd` files and compares their raw payload with the source generator. A second rebuild with unchanged inputs must produce identical hashes. These checks do **not** replace a real WebGL browser test, `spwn build`, import into GD, or an Android playtest.
+
+Research references used for format/catalog work:
+
+- [GD Docs — Client Level Resource](https://boomlings.dev/resources/client/level)
+- [GD Docs — Inner Level String](https://github.com/gd-programming/gd.docs/blob/main/docs/resources/client/level-components/inner-level-string.md)
+- [GD Docs — Level Object](https://github.com/gd-programming/gd.docs/blob/main/docs/resources/client/level-components/level-object.md)
+- [GD Info Explorer object catalog](https://github.com/flowvix/gd-info-explorer)
+- [gdlvl.js format notes and samples](https://github.com/MegaCode111REAL/gdlvl.js)
+- [gmdkit](https://github.com/UHDanke/gmdkit) and [GDShare](https://github.com/HJfod/GDShare) — community tooling, not proof of vanilla-GD import.
 
 ## Структура
 
 ```text
-index.html          интерфейс редактора и модальных окон
+index.html          интерфейс редактора, Auto 3D и modal windows
 styles.css          адаптивная мобильная тема
-js/levels.js        модель уровня, генератор и сериализация GD
-js/game.js          браузерный playtest
-js/app.js           interaction и UI
-server.js           статический dev server
-scripts/            воспроизводимый пример экспорта
-exports/            готовые .gdlvl/.gmd и JSON примера
+js/levels.js        модель уровня, object catalog и GD serialization
+js/auto.js          original deterministic section-based auto generator
+js/night-drive.js   full-track Night Driving AUTO generator and route
+js/music.js         shared music metadata, beat grid and time formatting
+js/scene3d.js       local Three.js cinematic 3D scene and camera director
+js/game.js          simplified 2D browser playtest
+js/app.js           editor, Auto 3D and export interactions
+server.js           static dev server with MP3 byte-range support
+assets/music/       bundled CC0 Night Driving MP3 and license credits
+scripts/            reproducible example build and artifact validation
+exports/            candidate .gdlvl/.gmd and JSON examples
 tests/              Node test suite
 ```

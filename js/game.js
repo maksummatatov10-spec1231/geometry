@@ -1,4 +1,4 @@
-import { GRID, OBJECT_TYPES, clone, safeColor } from './levels.js';
+import { GRID, OBJECT_TYPES, isPortalType, clone, safeColor } from './levels.js';
 
 const PLAYER_SIZE = 28;
 const PLAYER_HALF = PLAYER_SIZE / 2;
@@ -80,7 +80,7 @@ function drawObject(ctx, object, toScreen, time, level) {
     ctx.lineTo(size / 2, size / 2);
     ctx.closePath();
     ctx.fill();
-  } else if (object.type === 'saw') {
+  } else if (object.type === 'saw' || object.type.startsWith('saw')) {
     drawSaw(ctx, 0, 0, size * 0.65, color, time * 2);
   } else if (object.type === 'jumpPad') {
     roundedRect(ctx, -size / 2, size * 0.18, size, size * 0.32, 3 * scale);
@@ -98,16 +98,17 @@ function drawObject(ctx, object, toScreen, time, level) {
     ctx.beginPath();
     ctx.arc(0, 0, size * 0.19, 0, Math.PI * 2);
     ctx.fill();
-  } else if (object.type === 'gravityPortal' || object.type === 'cubePortal') {
+  } else if (isPortalType(object.type)) {
     roundedRect(ctx, -size * 0.42, -size * 0.55, size * 0.84, size * 1.1, size * 0.18);
     ctx.stroke();
     ctx.beginPath();
-    if (object.type === 'gravityPortal') {
-      ctx.moveTo(0, size * 0.28);
-      ctx.lineTo(0, -size * 0.28);
-      ctx.moveTo(-size * 0.18, -size * 0.08);
-      ctx.lineTo(0, -size * 0.28);
-      ctx.lineTo(size * 0.18, -size * 0.08);
+    if (object.type === 'gravityPortal' || object.type === 'gravityFlipPortal') {
+      const direction = object.type === 'gravityFlipPortal' ? 1 : -1;
+      ctx.moveTo(0, size * 0.28 * direction);
+      ctx.lineTo(0, -size * 0.28 * direction);
+      ctx.moveTo(-size * 0.18, -size * 0.08 * direction);
+      ctx.lineTo(0, -size * 0.28 * direction);
+      ctx.lineTo(size * 0.18, -size * 0.08 * direction);
     } else {
       ctx.rect(-size * 0.2, -size * 0.2, size * 0.4, size * 0.4);
     }
@@ -182,8 +183,8 @@ export class GameEngine {
   resetState() {
     if (!this.level) return;
     this.player = {
-      x: this.level.start?.x || 0,
-      y: this.level.start?.y || PLAYER_HALF,
+      x: this.level.start?.x ?? 0,
+      y: this.level.start?.y ?? PLAYER_HALF,
       vy: 0,
       onGround: true,
       gravity: 1,
@@ -358,7 +359,9 @@ export class GameEngine {
         }
         continue;
       }
-      if (object.type === 'cubePortal') continue;
+      // Advanced mode portals are visual in this simplified classic-mode
+      // preview; their official physics is deliberately not emulated.
+      if (isPortalType(object.type)) continue;
       if (object.type === 'block') {
         const objectBox = { x: object.x - 15, y: object.y - 15, width: 30, height: 30 };
         if (!intersects(box, objectBox)) continue;
@@ -384,7 +387,7 @@ export class GameEngine {
           this.die();
           return;
         }
-      } else if (object.type === 'saw') {
+      } else if (object.type === 'saw' || object.type.startsWith('saw')) {
         if (distance(player.x, player.y, object.x, object.y) < 29) {
           this.die();
           return;
