@@ -1,0 +1,23 @@
+// GD Forge · SPWN object snippet
+// Prepare a test level in GD with a start position, floor blocks and an end trigger.
+// This script adds objects; it does not replace the base level.
+// Back up CCLocalLevels.dat before compiling into a real level.
+// Safe first check: spwn build examples/neon_rush.spwn --no-level
+extract obj_props
+
+// A block at X=600, Y=15 (raw Geometry Dash coordinates).
+$.add(obj {
+  OBJ_ID: 1,
+  X: 600,
+  Y: 15,
+})
+
+// A spike at X=960, Y=15.
+$.add(obj {
+  OBJ_ID: 8,
+  X: 960,
+  Y: 15,
+})
+
+// Move group 10 after you have assigned it to an object in the GD editor.
+// 10g.move(10, 0, 1)

@@ -1,0 +1,13 @@
+{
+  "name": "gd-forge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-friendly Geometry Dash level editor and code generator",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test",
+    "build:example": "node scripts/build-example.mjs"
+  }
+}

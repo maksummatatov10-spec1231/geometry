@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e18">
+  <meta name="description" content="GD Forge — мобильный редактор и генератор уровней в стиле Geometry Dash">
+  <title>GD Forge — level lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 13v7h14v-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M4 12h9a7 7 0 0 1 7 7"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5m5-5h-9a7 7 0 0 0-7 7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 4v6M6 14v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m4-2 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10v20H7zM10 18h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="GD Forge home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-type">GD<span>FORGE</span><small>LEVEL LAB</small></span>
+      </a>
+      <div class="level-identity">
+        <input id="level-name" class="level-name-input" value="Neon Rush" maxlength="80" aria-label="Название уровня">
+        <span class="save-state"><span class="status-dot"></span><span id="save-state-text">Saved locally</span></span>
+      </div>
+      <div class="top-actions">
+        <button class="button button-ghost desktop-only" id="templates-button" type="button">
+          <svg><use href="#i-spark"/></svg><span>Шаблоны</span>
+        </button>
+        <button class="button button-ghost desktop-only" id="code-button" type="button">
+          <svg><use href="#i-code"/></svg><span>Код</span>
+        </button>
+        <button class="button button-primary play-button" id="play-button" type="button">
+          <svg><use href="#i-play"/></svg><span>Тест</span>
+        </button>
+        <button class="button button-icon" id="export-button" type="button" aria-label="Экспорт уровня" title="Экспорт">
+          <svg><use href="#i-export"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel palette-panel" aria-label="Палитра объектов">
+        <div class="panel-heading">
+          <div><span class="eyebrow">BUILD</span><h2>Объекты</h2></div>
+          <span class="count-badge" id="palette-count">8</span>
+        </div>
+        <button class="tool-button select-tool active" type="button" data-type="select">
+          <span class="tool-icon cursor-icon">↖</span><span><b>Выбор</b><small>Двигать и выделять</small></span>
+        </button>
+        <div class="palette-section-label">ОСНОВНОЕ</div>
+        <div class="object-grid" id="object-palette">
+          <button class="object-button" type="button" data-type="block"><span class="object-icon block-icon"></span><span>Блок</span><small>ID 1</small></button>
+          <button class="object-button" type="button" data-type="spike"><span class="object-icon spike-icon"></span><span>Шип</span><small>ID 8</small></button>
+          <button class="object-button" type="button" data-type="saw"><span class="object-icon saw-icon"></span><span>Пила</span><small>ID 88</small></button>
+          <button class="object-button" type="button" data-type="jumpPad"><span class="object-icon pad-icon"></span><span>Пад</span><small>ID 35</small></button>
+          <button class="object-button" type="button" data-type="jumpOrb"><span class="object-icon orb-icon"></span><span>Орб</span><small>ID 36</small></button>
+          <button class="object-button" type="button" data-type="gravityPortal"><span class="object-icon portal-icon"></span><span>Гравити</span><small>ID 10</small></button>
+          <button class="object-button" type="button" data-type="cubePortal"><span class="object-icon cube-portal-icon"></span><span>Куб</span><small>ID 12</small></button>
+          <button class="object-button" type="button" data-type="coin"><span class="object-icon coin-icon">C</span><span>Монета</span><small>ID 1329</small></button>
+        </div>
+        <div class="palette-tip"><span class="tip-spark">✦</span><p>Выбери объект, затем нажми на сетку. На телефоне всё работает касанием.</p></div>
+        <button class="button button-generator" id="generator-button" type="button"><svg><use href="#i-spark"/></svg>Сгенерировать уровень</button>
+      </aside>
+
+      <main class="editor-column">
+        <div class="editor-toolbar">
+          <div class="editor-mode"><span class="mode-dot"></span><span id="editor-mode-text">Выбор объектов</span></div>
+          <div class="toolbar-actions">
+            <button class="icon-button" id="grid-button" type="button" aria-label="Показать сетку" title="Сетка"><svg><use href="#i-grid"/></svg></button>
+            <button class="icon-button" id="undo-button" type="button" aria-label="Отменить" title="Отменить"><svg><use href="#i-undo"/></svg></button>
+            <button class="icon-button" id="redo-button" type="button" aria-label="Повторить" title="Повторить"><svg><use href="#i-redo"/></svg></button>
+            <span class="toolbar-separator"></span>
+            <button class="icon-button" id="zoom-out" type="button" aria-label="Уменьшить">−</button>
+            <span class="zoom-value" id="zoom-value">100%</span>
+            <button class="icon-button" id="zoom-in" type="button" aria-label="Увеличить">+</button>
+          </div>
+        </div>
+        <div class="canvas-card">
+          <div class="canvas-topline"><span>CLASSIC MODE</span><span id="canvas-position">X 000 · Y 015</span></div>
+          <svg id="editor-canvas" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" aria-label="Редактор уровня"></svg>
+          <div class="canvas-empty-hint" id="canvas-empty-hint"><span>＋</span> Нажми на сетку, чтобы поставить объект</div>
+          <div class="canvas-bottomline">
+            <span class="legend"><i class="legend-start"></i>СТАРТ</span>
+            <span class="legend"><i class="legend-finish"></i>ФИНИШ</span>
+            <span class="canvas-scale">1 square = 30 units</span>
+          </div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-label"><span>УРОВЕНЬ</span><b id="timeline-length">2400</b><small>units</small></div>
+          <input id="camera-range" class="camera-range" type="range" min="0" max="1000" value="0" aria-label="Прокрутка уровня">
+          <div class="timeline-marks"><span>START</span><span> halfway </span><span>FINISH</span></div>
+        </div>
+        <div class="editor-stats">
+          <div><span class="stat-label">ОБЪЕКТЫ</span><b id="object-count">0</b></div>
+          <div><span class="stat-label">МОНЕТЫ</span><b id="coin-count">0</b><small>/ 3</small></div>
+          <div><span class="stat-label">ДЛИНА</span><b id="length-stat">2.4k</b><small>units</small></div>
+          <div><span class="stat-label">ТЕМП</span><b id="bpm-stat">140</b><small>BPM</small></div>
+          <div class="stats-spacer"></div>
+          <button class="text-button" id="import-button" type="button">Импорт JSON</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </main>
+
+      <aside class="panel inspector-panel" aria-label="Свойства">
+        <div class="panel-heading">
+          <div><span class="eyebrow">INSPECT</span><h2>Свойства</h2></div>
+          <svg class="heading-icon"><use href="#i-settings"/></svg>
+        </div>
+        <div id="inspector-content"></div>
+      </aside>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <button class="active" type="button" data-mobile-panel="editor"><span>▦</span>Редактор</button>
+      <button type="button" data-mobile-panel="objects"><span>＋</span>Объекты</button>
+      <button type="button" data-mobile-panel="properties"><span>⚙</span>Свойства</button>
+      <button type="button" data-mobile-panel="code"><span>&lt;/&gt;</span>Код</button>
+    </nav>
+  </div>
+
+  <!-- Playtest -->
+  <div class="modal-backdrop play-backdrop" id="play-modal" hidden>
+    <section class="play-modal" role="dialog" aria-modal="true" aria-labelledby="play-title">
+      <header class="play-header">
+        <div><span class="eyebrow">PLAYTEST</span><h2 id="play-title">Neon Rush</h2></div>
+        <div class="play-header-actions">
+          <button class="icon-button" id="game-pause" type="button" aria-label="Пауза"><svg><use href="#i-pause"/></svg></button>
+          <button class="icon-button" id="game-restart" type="button" aria-label="Заново"><svg><use href="#i-restart"/></svg></button>
+          <button class="icon-button" id="close-play" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+        </div>
+      </header>
+      <div class="game-hud">
+        <div><span>ПОПЫТКА</span><b id="game-attempt">01</b></div>
+        <div class="game-progress"><span id="game-progress-fill"></span></div>
+        <div><span>МОНЕТЫ</span><b id="game-coins">0 / 3</b></div>
+      </div>
+      <div class="game-stage" id="game-stage">
+        <canvas id="game-canvas" aria-label="Игровое поле"></canvas>
+        <div class="game-overlay" id="game-overlay">
+          <span class="overlay-kicker">READY?</span>
+          <h3 id="game-overlay-title">Нажми, чтобы прыгнуть</h3>
+          <p id="game-overlay-text">Пробел, клик или касание экрана</p>
+          <button class="button button-primary" id="game-overlay-action" type="button"><svg><use href="#i-play"/></svg>Начать</button>
+        </div>
+      </div>
+      <footer class="play-footer"><span><kbd>SPACE</kbd> прыжок</span><span><kbd>R</kbd> заново</span><span class="play-warning">Browser preview · not the official GD client</span></footer>
+    </section>
+  </div>
+
+  <!-- Code -->
+  <div class="modal-backdrop" id="code-modal" hidden>
+    <section class="modal code-modal" role="dialog" aria-modal="true" aria-labelledby="code-title">
+      <header class="modal-header"><div><span class="eyebrow">SOURCE</span><h2 id="code-title">Код уровня</h2></div><button class="icon-button modal-close" type="button" data-close="code-modal" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></header>
+      <p class="modal-intro">JSON — редактируемый исходник. GD string — технический формат уровня. SPWN — объектный сценарий; GMD — community-экспорт. Готовый .gdlvl доступен в разделе «Экспорт» для GD 2.209+, но импорт в игре ещё не проверен.</p>
+      <div class="segmented-control"><button class="active" type="button" data-code-tab="json">JSON</button><button type="button" data-code-tab="raw">GD STRING</button><button type="button" data-code-tab="spwn">SPWN</button><button type="button" data-code-tab="gmd">GMD</button></div>
+      <pre class="code-preview" id="code-content" tabindex="0"></pre>
+      <div class="modal-actions"><button class="button button-ghost" id="copy-code" type="button"><svg><use href="#i-copy"/></svg>Копировать</button><button class="button button-primary" id="download-code" type="button"><svg><use href="#i-download"/></svg>Скачать</button></div>
+    </section>
+  </div>
+
+  <!-- Export -->
+  <div class="modal-backdrop" id="export-modal" hidden>
+    <section class="modal export-modal" role="dialog" aria-modal="true" aria-labelledby="export-title">
+      <header class="modal-header"><div><span class="eyebrow">SHIP IT</span><h2 id="export-title">Экспорт и проверка</h2></div><button class="icon-button modal-close" type="button" data-close="export-modal" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></header>
+      <div class="export-grid">
+        <button class="export-card featured" id="download-gdlvl" type="button"><span class="export-card-icon">GDLVL</span><span><b>Файл для Geometry Dash</b><small>.gdlvl · GD 2.209+ · импорт в игре не проверен</small></span><span class="export-arrow">↗</span></button>
+        <button class="export-card" id="download-spwn" type="button"><span class="export-card-icon">SPWN</span><span><b>SPWN script</b><small>.spwn · объектный сценарий для компиляции</small></span><span class="export-arrow">↗</span></button>
+        <button class="export-card" id="download-json" type="button"><span class="export-card-icon">{ }</span><span><b>Исходник проекта</b><small>.json · можно открыть снова</small></span><span class="export-arrow">↗</span></button>
+        <button class="export-card" id="download-raw" type="button"><span class="export-card-icon">&lt;/&gt;</span><span><b>Raw level string</b><small>.txt · технический экспорт</small></span><span class="export-arrow">↗</span></button>
+        <button class="export-card" id="download-gmd" type="button"><span class="export-card-icon">GMD</span><span><b>Community .gmd</b><small>эксперимент · не подтверждён для твоей версии GD</small></span><span class="export-arrow">↗</span></button>
+        <button class="export-card" id="share-level" type="button"><span class="export-card-icon">↗</span><span><b>Ссылка на уровень</b><small>Открыть browser preview на другом устройстве</small></span><span class="export-arrow">↗</span></button>
+      </div>
+      <div class="phone-guide">
+        <div class="phone-guide-title"><svg><use href="#i-phone"/></svg><div><h3>Проверка на телефоне</h3><p>Два способа — без установки и в самой игре</p></div></div>
+        <ol>
+          <li><b>Быстрый preview на Android:</b> открой ссылку этого проекта на телефоне и нажми <span class="inline-button">Тест</span>. Управление — касание. Это не импорт в GD.</li>
+          <li><b>Готовый файл:</b> скачай <b>.gdlvl</b> через «Экспорт». В GD 2.209+ открой <b>My Levels → Import</b> и выбери файл. На Android сохрани его в Files/Downloads. Round-trip проверки выполнены, но открытия в твоей игре нет.</li>
+          <li><b>SPWN:</b> объектный сценарий можно скомпилировать отдельно; для записи в save нужна резервная копия.</li>
+          <li><b>Community .gmd:</b> дополнительный эксперимент для Geode/GDShare; совместимость с конкретной версией Android не подтверждена.</li>
+        </ol>
+        <p class="fine-print">Для импорта нужна полная версия Geometry Dash. Browser preview не заменяет проверку файла в самом GD; перед экспериментами с локальным сохранением сделай резервную копию.</p>
+        <div class="source-links"><a href="https://github.com/Spu7Nix/SPWN-language" target="_blank" rel="noreferrer">SPWN на GitHub ↗</a><a href="https://github.com/HJfod/GDShare" target="_blank" rel="noreferrer">GDShare — community путь ↗</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Templates / generator -->
+  <div class="modal-backdrop" id="templates-modal" hidden>
+    <section class="modal templates-modal" role="dialog" aria-modal="true" aria-labelledby="templates-title">
+      <header class="modal-header"><div><span class="eyebrow">START SOMETHING</span><h2 id="templates-title">Новый уровень</h2></div><button class="icon-button modal-close" type="button" data-close="templates-modal" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></header>
+      <div class="template-grid">
+        <button class="template-card" type="button" data-template="starter"><span class="template-art art-neon">✦</span><span><b>Neon Rush</b><small>Дружелюбный первый уровень</small></span><span>→</span></button>
+        <button class="template-card" type="button" data-template="blank"><span class="template-art art-blank">□</span><span><b>Пустой холст</b><small>Создай всё с нуля</small></span><span>→</span></button>
+      </div>
+      <div class="generator-card">
+        <div class="generator-heading"><span class="eyebrow">PROCEDURAL</span><h3>Генератор из кода</h3><p>Один seed — один и тот же результат.</p></div>
+        <div class="form-grid">
+          <label>Seed<input id="generator-seed" type="number" value="42" min="1" max="999999"></label>
+          <label>Длина<input id="generator-length" type="number" value="2400" min="900" max="12000" step="300"></label>
+          <label>Плотность<input id="generator-density" type="range" min="10" max="100" value="65"><output id="density-output">65%</output></label>
+        </div>
+        <button class="button button-primary button-full" id="generate-level" type="button"><svg><use href="#i-spark"/></svg>Сгенерировать и открыть</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

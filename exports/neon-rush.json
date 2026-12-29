@@ -1,0 +1,153 @@
+{
+  "format": "gd-forge",
+  "version": 1,
+  "id": "neon-rush-starter",
+  "name": "Neon Rush",
+  "author": "GD Forge",
+  "description": "A friendly first level. Tap, jump, and find the rhythm.",
+  "theme": "synthwave",
+  "length": 2400,
+  "speed": 1,
+  "bpm": 140,
+  "start": {
+    "x": 0,
+    "y": 15
+  },
+  "colors": {
+    "label": "Synthwave",
+    "background": "#111326",
+    "ground": "#292544",
+    "primary": "#c8f56a",
+    "secondary": "#ff5ca8",
+    "cyan": "#61e7ff",
+    "gold": "#ffd166"
+  },
+  "objects": [
+    {
+      "id": "starter-1",
+      "type": "spike",
+      "x": 600,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "starter-2",
+      "type": "coin",
+      "x": 600,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "starter-3",
+      "type": "spike",
+      "x": 960,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "starter-4",
+      "type": "spike",
+      "x": 1320,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "starter-5",
+      "type": "coin",
+      "x": 1320,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "starter-6",
+      "type": "spike",
+      "x": 1680,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "starter-7",
+      "type": "spike",
+      "x": 2040,
+      "y": 15,
+      "rotation": 0,
+      "color": "secondary",
+      "layer": 1
+    },
+    {
+      "id": "starter-8",
+      "type": "coin",
+      "x": 2040,
+      "y": 90,
+      "rotation": 0,
+      "color": "gold",
+      "layer": 1
+    },
+    {
+      "id": "starter-9",
+      "type": "jumpPad",
+      "x": 780,
+      "y": 15,
+      "rotation": 0,
+      "color": "accent",
+      "layer": 1
+    },
+    {
+      "id": "starter-10",
+      "type": "jumpOrb",
+      "x": 1500,
+      "y": 90,
+      "rotation": 0,
+      "color": "accent",
+      "layer": 1
+    },
+    {
+      "id": "starter-11",
+      "type": "block",
+      "x": 1140,
+      "y": 75,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "starter-12",
+      "type": "block",
+      "x": 1170,
+      "y": 75,
+      "rotation": 0,
+      "color": "primary",
+      "layer": 1
+    },
+    {
+      "id": "starter-13",
+      "type": "gravityPortal",
+      "x": 1860,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    },
+    {
+      "id": "starter-14",
+      "type": "cubePortal",
+      "x": 2220,
+      "y": 45,
+      "rotation": 0,
+      "color": "cyan",
+      "layer": 1
+    }
+  ]
+}
